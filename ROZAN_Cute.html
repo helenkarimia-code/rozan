@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf5f2">
+<meta name="application-name" content="ROZAN 2.0">
+<meta name="description" content="ROZAN — برنامه‌ریزی روزانه، هدف‌ها و دفتر خاطرات شخصی">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ROZAN 2.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>ROZAN | روزن</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
+:root{--bg:#f5eee5;--paper:#fffaf3;--ink:#51483f;--muted:#8e8276;--olive:#7d8663;--sage:#dce2d1;--pink:#d9a6a6;--rose:#f0dddd;--lilac:#e7e0ef;--blue:#dce8ec;--butter:#f1e5b9;--peach:#f2d8c7;--line:#e9dfd3;--shadow:0 12px 35px #79624a12;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.shell{max-width:1400px;margin:auto;padding:22px;display:grid;grid-template-columns:250px 1fr;gap:22px}
+.sidebar{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:22px 16px;height:calc(100vh - 44px);position:sticky;top:22px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 22px;border-bottom:1px solid var(--line)}
+.logo{width:52px;height:58px;border:3px solid var(--olive);border-radius:26px 26px 7px 7px;display:grid;place-items:center;background:#f7f0e7;color:var(--pink);font-size:27px;position:relative}
+.logo:before{content:"";position:absolute;bottom:6px;width:2px;height:32px;background:#d7c9b7;left:50%}
+.brandname{font-family:"DM Serif Display",serif;font-size:27px;letter-spacing:2px;color:var(--olive);line-height:1}
+.brandname small{display:block;font:600 13px Vazirmatn;color:var(--muted);letter-spacing:0;margin-top:5px}
+.nav{display:grid;gap:7px;margin-top:22px}.nav button{background:transparent;color:var(--muted);text-align:start;padding:12px 14px;border-radius:14px;display:flex;gap:12px;align-items:center;transition:.2s}
+.nav button:hover,.nav button.active{background:var(--sage);color:#4e5b40}.nav .ico{font-size:19px;width:23px;text-align:center}
+.sidebar-foot{margin-top:auto;padding:16px 10px 5px;color:var(--muted);font-size:12px;line-height:1.9}
+.main{min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 22px;gap:12px}
+.eyebrow{font-size:12px;color:var(--olive);letter-spacing:.5px}.topbar h1{font-size:24px;margin:4px 0 0;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:9px}.pill,.ghost{border:1px solid var(--line);background:var(--paper);padding:9px 13px;border-radius:13px;color:var(--ink)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--rose);display:grid;place-items:center;color:#986b6b}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(115deg,#e9e4d8,#f3e0dc 65%,#e8e5ef);border-radius:28px;padding:28px 30px;position:relative;overflow:hidden;min-height:180px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.hero:after{content:"✿";position:absolute;left:7%;top:-32px;font-size:170px;color:#fff8;transform:rotate(-18deg)}
+.hero h2{font-size:27px;margin:0 0 8px;font-weight:600}.hero p{color:#75685e;margin:0;max-width:500px;line-height:2}
+.hero-date{font-size:14px;color:#766a60;margin-top:15px}.hero-art{font-size:76px;z-index:1;opacity:.8;margin-inline:20px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.card h3{font-size:16px;margin:0;font-weight:600}.muted{color:var(--muted);font-size:13px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.quick .card{padding:14px;text-align:center}.quick b{display:block;font-size:22px;color:var(--olive)}.quick span{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:9px;align-items:center}.stack{display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0e9e1}.task:last-child{border:0}.task input{accent-color:var(--olive);width:17px;height:17px}.task.done .taskname{text-decoration:line-through;color:#aaa}.taskname{flex:1;font-size:14px}
+.smallbtn{background:var(--sage);color:#59664b;padding:8px 12px;border-radius:11px;font-size:12px}
+.addline{display:flex;gap:8px;margin-top:12px}.addline input,.field,textarea,select{width:100%;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:11px 12px;color:var(--ink);outline:none}.addline input:focus,.field:focus,textarea:focus{border-color:var(--pink)}
+textarea{min-height:105px;resize:vertical;line-height:1.9}.btn{background:var(--olive);color:white;padding:10px 16px;border-radius:12px}.btn.soft{background:var(--rose);color:#805e5e}
+.mood{display:flex;gap:8px;flex-wrap:wrap}.mood button{background:#f7f1e9;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:21px}.mood button.selected{background:var(--rose);border-color:var(--pink)}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;flex-wrap:wrap}.calendar-head h2{margin:0;font-size:20px}.cal-controls{display:flex;gap:7px;align-items:center}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-grid div{min-height:68px;border-radius:13px;padding:7px;background:#fffdf9;border:1px solid #f0e9e1;font-size:13px}.cal-grid .weekday{min-height:auto;background:transparent;border:0;text-align:center;color:var(--muted);font-size:12px}.cal-grid .other{opacity:.35}.cal-grid .today{border:2px solid var(--pink);background:#fff5f2}.cal-grid .has{background:#f0f2e9}.cal-grid .selected{background:var(--sage);border-color:var(--olive)}
+.eventdot{display:block;width:5px;height:5px;background:var(--pink);border-radius:50%;margin-top:5px}
+.section-title{margin:0 0 15px;font-size:22px}.subtle{line-height:1.9;color:var(--muted);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.entry{padding:13px;border:1px solid var(--line);border-radius:14px;background:#fffdf9}.entry strong{display:block;margin-bottom:5px}.entry p{margin:0;color:var(--muted);font-size:13px;line-height:1.8;white-space:pre-wrap}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+.goalbar{height:7px;border-radius:10px;background:#eee8df;overflow:hidden;margin-top:9px}.goalbar i{display:block;height:100%;background:var(--olive);border-radius:10px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.setting{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fffdf9}.setting label{display:block;font-size:13px;margin-bottom:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#4e5b40;color:white;padding:10px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1}
+.mobilebar{display:none}
+[dir=ltr] .nav button{text-align:left}
+@media(max-width:900px){.shell{grid-template-columns:1fr;padding:13px}.sidebar{height:auto;position:static;padding:12px;border-radius:20px}.brand{padding:2px 5px 10px;border:0}.logo{width:40px;height:45px;font-size:20px}.brandname{font-size:22px}.nav{display:flex;overflow:auto;margin:5px 0 0;padding-bottom:3px}.nav button{white-space:nowrap;padding:9px 12px;font-size:13px}.sidebar-foot{display:none}.topbar{margin:8px 2px 15px}.hero{padding:22px;min-height:155px}.hero h2{font-size:22px}.hero-art{font-size:52px}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:9px;gap:12px}.topbar h1{font-size:19px}.top-actions .pill{font-size:11px;padding:8px}.hero{padding:18px}.hero p{font-size:13px}.hero-art{display:none}.quick{gap:7px}.quick .card{padding:11px 5px}.quick b{font-size:19px}.card{padding:15px}.cal-grid{gap:3px}.cal-grid div{min-height:51px;padding:5px;font-size:11px;border-radius:9px}.settings-grid{grid-template-columns:1fr}.section-title{font-size:20px}}
+
+/* ROZAN refresh */
+.logo{width:62px;height:68px;border:0;border-radius:0;background:transparent;display:grid;place-items:center;overflow:visible}
+.logo:before{display:none}.logo svg{width:100%;height:100%;filter:drop-shadow(0 4px 5px #79624a18)}
+.brand{gap:13px}.brandname{letter-spacing:2.4px}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-height:100dvh}
+.shell{width:100%;max-width:1400px}
+.main{min-width:0;overflow:hidden}
+.journal-card{padding:clamp(13px,3vw,22px)}
+.journal-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.tool-button{display:inline-flex;align-items:center;justify-content:center;background:var(--sage);color:#59664b;border-radius:12px;padding:9px 13px;font-size:13px;cursor:pointer}
+.journal-canvas{min-height:420px;padding:22px 20px;border:1px solid #e7ddd0;border-radius:15px;outline:none;line-height:2.15;color:#51483f;white-space:pre-wrap;overflow-wrap:anywhere;background-color:#fffdf8;background-image:radial-gradient(#cfc4b6 0.8px,transparent 0.8px);background-size:19px 19px;box-shadow:inset 0 1px 5px #79624a0b}
+.journal-canvas:empty:before{content:attr(data-placeholder);color:#aa9e91;pointer-events:none}
+.journal-canvas img{max-width:min(100%,360px);max-height:300px;object-fit:contain;border-radius:12px;margin:8px 8px 8px 0;vertical-align:middle;box-shadow:0 5px 18px #6d58401c}
+.journal-canvas .journal-sticker{display:inline-block;font-size:30px;line-height:1.5;padding:2px 5px;vertical-align:middle}
+.sticker-panel{margin-top:13px;padding:13px;border-radius:14px;background:#f8f3eb;border:1px solid var(--line)}
+.sticker-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:9px}
+.sticker-suggestions{display:flex;gap:8px;flex-wrap:wrap}
+.sticker-suggestions button{font-size:23px;background:#fffdf9;border:1px solid var(--line);border-radius:11px;width:43px;height:43px}
+.sticker-suggestions button:active{transform:scale(.94);background:var(--rose)}
+.sticker-recommendation{margin:9px 0 0}
+.journal-entry-content{white-space:normal!important;line-height:2.1!important;margin-top:9px}
+.journal-entry-content img{max-width:100%;max-height:220px;object-fit:contain;border-radius:10px}
+.journal-entry-content .journal-sticker{font-size:25px}
+.entry .journal-entry-content p{color:var(--ink);font-size:14px}
+@media(max-width:900px){
+  html,body{min-height:100%;overscroll-behavior-x:none}
+  .shell{display:flex;flex-direction:column;gap:10px;padding:0;max-width:none;width:100%;min-height:100dvh}
+  .sidebar{position:static;top:auto;height:auto;border-radius:0 0 19px 19px;padding:10px 12px 8px;margin:0;width:100%;box-shadow:0 5px 18px #79624a0b}
+  .brand{padding:0 4px 7px;gap:10px}
+  .logo{width:42px;height:47px;flex:0 0 42px}
+  .brandname{font-size:21px}.brandname small{font-size:11px}
+  .nav{display:flex;overflow-x:auto;overflow-y:hidden;gap:5px;margin:3px 0 0;padding:3px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:0 0 auto;white-space:nowrap;padding:8px 10px;font-size:12px;gap:6px}
+  .nav .ico{font-size:16px;width:auto}
+  .main{width:100%;padding:0 12px 24px;overflow:visible}
+  .topbar{margin:9px 1px 13px;min-height:40px}
+  .topbar h1{font-size:18px}
+  .top-actions{gap:6px}.avatar{width:34px;height:34px}
+  .hero{border-radius:20px;padding:18px;min-height:145px}
+  .hero h2{font-size:20px}.hero p{font-size:12px;line-height:1.9}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}
+  .card{min-width:0}
+  .addline{flex-wrap:wrap}.addline input{min-width:0;flex:1}
+  .cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .journal-canvas{min-height:390px;padding:17px 13px;background-size:17px 17px}
+}
+@media(max-width:380px){
+  .main{padding-inline:9px}.nav button{padding:7px 8px;font-size:11px}
+  .nav .ico{display:none}.journal-canvas{min-height:360px}
+}
+
+
+/* ROZAN — practical product polish */
+:root{--focus:rgba(125,134,99,.18)}
+button,input,textarea,select{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[contenteditable="true"]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.card{box-shadow:0 8px 26px rgba(70,55,38,.045);border-color:#e8dfd5}
+.section-title{letter-spacing:-.25px}
+.progress-card{margin-top:14px;padding:17px 20px}
+.progress-card .card-head{margin-bottom:10px}
+.progress-card strong{font-size:22px;color:var(--olive);font-variant-numeric:tabular-nums}
+.progress-track{height:10px;background:#eee8df;border-radius:99px;overflow:hidden}
+.progress-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9ca889,#71805f);border-radius:99px;transition:width .3s ease}
+.journal-search-wrap{margin-top:18px}
+.journal-search-wrap input{background:var(--paper);min-height:46px}
+.data-actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger-action{color:#9b6262;border-color:#e8d3d3}
+.entry{overflow-wrap:anywhere}
+.entry .card-head{align-items:center}
+.empty{padding:17px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;line-height:1.9}
+.topbar{position:relative}
+.avatar{font-size:18px}
+@media(max-width:520px){.progress-card{padding:14px}.progress-card strong{font-size:19px}.data-actions>*{flex:1 1 100%}.journal-search-wrap{margin-top:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* ROZAN 2.0 — planner, themes and journal studio */
+.ai-card{border-color:color-mix(in srgb,var(--olive) 25%,var(--line));background:linear-gradient(135deg,var(--paper),color-mix(in srgb,var(--sage) 35%,var(--paper)))}
+.ai-mark{font:700 12px system-ui;color:var(--olive);border:1px solid var(--olive);padding:7px 10px;border-radius:99px;white-space:nowrap}
+.ai-controls{flex-wrap:wrap;margin:10px 0}.ai-controls .field{width:auto;max-width:125px;padding:8px}.ai-disclaimer{margin:10px 0 0;line-height:1.8}.ai-preview{margin-top:12px;padding:13px;border:1px dashed var(--olive);border-radius:14px;background:var(--paper)}
+.planner-card{margin-top:14px}.planner-summary{display:grid;gap:9px;margin-bottom:17px}.planner-summary>div:first-child{display:flex;justify-content:space-between;align-items:center}.planner-summary strong{font-size:22px;color:var(--olive)}
+.task-composer{display:grid;grid-template-columns:minmax(120px,1fr) 112px 105px 85px auto;gap:8px;margin-top:12px}.task-composer input,.task-composer select{min-width:0;width:100%;border:1px solid var(--line);background:#fffdf9;border-radius:12px;padding:10px;color:var(--ink)}
+.task-row{display:grid;grid-template-columns:22px 72px minmax(0,1fr) auto;align-items:center;gap:9px;padding:12px 4px;border-bottom:1px solid var(--line)}.task-row:last-child{border:0}.task-row input{accent-color:var(--olive);width:18px;height:18px}.task-row.done .taskname{text-decoration:line-through;color:var(--muted)}.task-time{font-size:12px;color:var(--olive);font-variant-numeric:tabular-nums}.task-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.priority{font-size:10px;border-radius:99px;padding:3px 7px;background:var(--sage);color:var(--ink)}.priority.high{background:#f4e4bd}.priority.urgent{background:#f2d7d7;color:#874f4f}.task-duration{font-size:11px;color:var(--muted)}.duration-note{margin-top:8px}.task-row .smallbtn{padding:6px 9px}
+.focus-clock{font-size:42px;font-variant-numeric:tabular-nums;text-align:center;color:var(--olive);font-weight:600;padding:12px}.habit-item{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}.habit-item input{accent-color:var(--olive)}.habit-item span{flex:1}.habit-item.done span{text-decoration:line-through;color:var(--muted)}
+.journal-canvas img{resize:both;overflow:auto;max-width:100%;min-width:70px;min-height:60px;cursor:pointer}.journal-canvas img.selected-photo{outline:3px solid var(--pink);outline-offset:3px}.journal-entry-content img{resize:both;overflow:auto}.journal-canvas .journal-sticker{cursor:default;border-radius:8px;padding:2px 7px;background:color-mix(in srgb,var(--rose) 42%,transparent)}
+:root[data-theme="lavender"]{--bg:#f1edf7;--paper:#fcfaff;--ink:#494254;--muted:#82798e;--olive:#81709e;--sage:#e4dcef;--pink:#c7a9d8;--rose:#eee2f3;--line:#e5ddeb}
+:root[data-theme="ocean"]{--bg:#eaf2f4;--paper:#faffff;--ink:#3d5058;--muted:#71848c;--olive:#527d88;--sage:#d8e9e9;--pink:#a7cbd0;--rose:#e0eff0;--line:#dce8e9}
+:root[data-theme="mocha"]{--bg:#eee7df;--paper:#faf5ef;--ink:#514238;--muted:#89796c;--olive:#80634e;--sage:#e5d8ca;--pink:#c7a18f;--rose:#efdfd5;--line:#e5d8cc}
+:root[data-theme="cherry"]{--bg:#f4e9eb;--paper:#fff9fa;--ink:#573d47;--muted:#90727c;--olive:#98566c;--sage:#ead7de;--pink:#c9859b;--rose:#f2dfe5;--line:#ead8df}
+:root[data-theme="midnight"]{--bg:#151619;--paper:#202226;--ink:#eeeaf0;--muted:#aaa5b0;--olive:#c1a6c9;--sage:#34313a;--pink:#c28da9;--rose:#3b3039;--line:#39373e;--shadow:0 12px 35px #0005}
+:root[data-theme="midnight"] .card,:root[data-theme="midnight"] .sidebar,:root[data-theme="midnight"] .setting,:root[data-theme="midnight"] .entry,:root[data-theme="midnight"] .journal-canvas{border-color:var(--line);background-color:var(--paper);color:var(--ink)}
+:root[data-theme="midnight"] input,:root[data-theme="midnight"] textarea,:root[data-theme="midnight"] select,:root[data-theme="midnight"] .task-composer input,:root[data-theme="midnight"] .task-composer select{background:#292b30;color:var(--ink);border-color:var(--line)}
+:root[data-theme="midnight"] .hero{background:linear-gradient(115deg,#343039,#302a35 65%,#242a30)}:root[data-theme="midnight"] .hero p,:root[data-theme="midnight"] .hero-date{color:#d2c8d0}
+@media(max-width:650px){.task-composer{grid-template-columns:1fr 1fr}.task-composer #taskInput{grid-column:1/-1}.task-composer #addTask{grid-column:1/-1}.task-row{grid-template-columns:20px 55px minmax(0,1fr) auto;gap:6px}.task-row .smallbtn{font-size:10px}.ai-controls .field{max-width:105px}.focus-clock{font-size:36px}}
+
+
+/* ROZAN period companion — soft editorial / Pinterest-inspired pages */
+.period-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 28px;margin-bottom:16px;border-radius:25px;background:linear-gradient(120deg,#f4e7e2,#eee8f0 58%,#e8eee4);box-shadow:var(--shadow);overflow:hidden}
+.period-hero h2{margin:7px 0;font-size:25px}.period-hero p{margin:0;max-width:690px;color:#796d68;line-height:2;font-size:13px}
+.period-kicker{font-size:11px;letter-spacing:.5px;color:#987b83}.period-flower{font-size:68px;opacity:.8}
+.period-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.period-input-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.period-label{display:block;font-size:12px;color:var(--muted);margin:12px 0 7px}.period-small{font-size:11px;line-height:1.9;margin:10px 0 0}
+.period-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.period-stats>div{background:#f8f3ee;border:1px solid #eee4dc;border-radius:14px;padding:13px 9px;text-align:center;min-width:0}.period-stats span{display:block;font-size:11px;color:var(--muted);line-height:1.6}.period-stats strong{display:block;font-size:17px;color:#92747a;margin-top:7px;overflow-wrap:anywhere}.period-status{font-size:12px;color:var(--muted);line-height:1.9;margin:13px 0 0}
+.period-log-card{margin-top:15px}.period-date{max-width:240px}.period-book{max-width:720px;margin:14px auto 0;padding:16px;background:linear-gradient(135deg,#f5eee7,#f2e9ee);border:1px solid #e9dce0;border-radius:21px;box-shadow:inset 0 0 0 5px #fff9,0 10px 25px #7a5d5010}
+.period-book-top{display:flex;justify-content:space-between;color:#8f7a7d;font-size:11px}.period-page{min-height:240px;background:#fffdf9;border:1px solid #eee5dc;border-radius:16px;margin:12px 0;padding:22px;text-align:center;box-shadow:0 5px 16px #7a5d500b}
+.period-page-icon{font-size:36px}.period-page h3{margin:7px 0;font-size:18px}.period-page>p{margin:0 auto 16px;max-width:470px;font-size:12px;line-height:1.9;color:var(--muted)}
+.period-choices{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.period-choice{border:1px solid #e8ddd5;background:#faf5ef;color:var(--ink);padding:9px 13px;border-radius:13px;font-size:12px}.period-choice.selected{background:#f1dfe3;border-color:#c99ca5;color:#79565e;box-shadow:0 3px 10px #c99ca522}
+.period-book-controls{display:flex;justify-content:space-between;gap:10px}.period-selected-wrap{margin:15px 0}.period-selected{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.period-chip{font-size:11px;background:#f1e8eb;color:#775d64;border-radius:99px;padding:6px 10px}.period-info-grid{margin-top:15px}.period-info-grid h3{font-size:16px;margin:0 0 13px}.period-guide-list{display:grid;gap:12px}.period-guide-list>div{display:flex;gap:10px;align-items:flex-start}.period-guide-list p{margin:0;display:grid;gap:3px;line-height:1.8}.period-guide-list b{font-size:12px}.period-guide-list span{font-size:11px;color:var(--muted)}.blood-dot,.discharge-dot{flex:0 0 15px;width:15px;height:15px;border-radius:50%;margin-top:4px;border:1px solid #0001}.blood-dot.brown{background:#80503f}.blood-dot.red{background:#c74750}.blood-dot.pink{background:#e6a7b5}.blood-dot.dark{background:#652e3b}.discharge-dot.clear{background:#e7e8e1}.discharge-dot.white{background:#fff;border:1px solid #ddd}.discharge-dot.yellow{background:#e7d78c}
+.period-history-card{margin-top:15px}.period-history-item{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fffdf9}.period-history-item strong{font-size:13px}.period-history-item p{font-size:12px;color:var(--muted);line-height:1.8;margin:6px 0 0}.period-history-item button{font-size:11px}.period-disclaimer{font-size:11px;line-height:2;color:var(--muted);padding:12px 4px}
+@media(max-width:900px){.period-grid{grid-template-columns:1fr}.period-hero{padding:20px}.period-flower{font-size:48px}}
+@media(max-width:520px){.period-hero{padding:17px;border-radius:19px}.period-hero h2{font-size:21px}.period-hero p{font-size:12px}.period-input-row{grid-template-columns:1fr}.period-stats{gap:5px}.period-stats>div{padding:10px 5px}.period-stats strong{font-size:14px}.period-page{padding:17px;min-height:255px}.period-choice{padding:8px 10px}}
+
+
+/* ROZAN · Little Garden refresh — soft, playful, and readable */
+:root{
+  --bg:#fbf5f2;--paper:#fffdfa;--ink:#51464a;--muted:#95858a;
+  --olive:#788b72;--sage:#e4eddf;--pink:#e7b9c4;--rose:#f8e8eb;
+  --lilac:#eee8f5;--blue:#e5f0f2;--butter:#fbf1d8;--peach:#f7e4d9;
+  --line:#eee2df;--shadow:0 14px 34px rgba(126,91,96,.075);--radius:25px
+}
+html{scroll-behavior:smooth}
+body{
+ background-color:var(--bg);
+ background-image:radial-gradient(circle at 8% 12%,rgba(232,190,202,.20) 0 2px,transparent 2.5px),radial-gradient(circle at 92% 28%,rgba(174,194,164,.18) 0 2px,transparent 2.5px),linear-gradient(145deg,#fcf7f4 0%,#f8f5f1 48%,#f5f7f0 100%);
+ background-size:34px 34px,42px 42px,auto;
+}
+.shell{gap:20px;padding:20px;max-width:1460px}
+.sidebar{background:rgba(255,253,250,.94);border:1px solid #f0e3e1;border-radius:30px;box-shadow:0 16px 42px rgba(126,91,96,.08)}
+.brand{border-bottom:1px dashed #eadbd9;padding-bottom:19px}
+.logo{filter:drop-shadow(0 5px 7px rgba(175,132,139,.12))}
+.brandname{color:#71866d;letter-spacing:2.4px}
+.brandname small{color:#a18e91}
+.nav{gap:8px}
+.nav button{border:1px solid transparent;border-radius:16px;padding:11px 13px;transition:background .22s ease,border-color .22s ease,transform .22s ease}
+.nav button:hover{background:#fbf0f1;border-color:#f1dfe2;transform:translateX(-2px)}
+.nav button.active{background:linear-gradient(110deg,#f8e8eb,#edf2e8);border-color:#eddddc;color:#62775e;box-shadow:0 5px 14px rgba(180,139,145,.09)}
+.nav .ico{filter:saturate(.82)}
+.sidebar-foot{border-top:1px dashed #eadbd9;margin-top:auto;padding-top:15px;color:#9a898c}
+.topbar{margin-bottom:19px}
+.topbar h1{color:#594c50;letter-spacing:-.3px}
+.eyebrow{color:#849578}
+.top-actions .pill{background:#fffdfa;border-color:#eee0df;border-radius:999px;padding:9px 17px;box-shadow:0 4px 12px rgba(126,91,96,.045)}
+.avatar{background:linear-gradient(145deg,#f8e5e9,#e9efdf);color:#a97885;border:1px solid #efdcdf;box-shadow:0 5px 12px rgba(126,91,96,.07)}
+.hero{background:linear-gradient(115deg,#e9f0e3 0%,#f8e8e9 54%,#eee8f5 100%);border:1px solid rgba(255,255,255,.7);border-radius:30px;padding:30px 32px;box-shadow:0 16px 35px rgba(126,91,96,.08)}
+.hero:after{content:"✿";color:rgba(255,255,255,.68);font-size:185px;left:5%;top:-37px;transform:rotate(-15deg);pointer-events:none}
+.hero:before{content:"♡";position:absolute;right:47%;bottom:13px;color:rgba(255,255,255,.55);font-size:34px;transform:rotate(-12deg)}
+.hero h2{color:#5b6f58}
+.hero p,.hero-date{color:#817276}
+.hero-art{filter:drop-shadow(0 8px 9px rgba(126,145,113,.14));transform:rotate(-5deg)}
+.card{border-radius:25px;border-color:#efe3e0;background:rgba(255,253,250,.96);box-shadow:0 9px 27px rgba(126,91,96,.055);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{border-color:#ead7d8;box-shadow:0 13px 30px rgba(126,91,96,.075)}
+.card h3{color:#625358}
+.quick .card{position:relative;overflow:hidden}
+.quick .card:nth-child(1){background:linear-gradient(145deg,#fffdfa,#f8e9eb)}
+.quick .card:nth-child(2){background:linear-gradient(145deg,#fffdfa,#edf2e8)}
+.quick .card:nth-child(3){background:linear-gradient(145deg,#fffdfa,#f0eaf6)}
+.quick .card:after{content:"✧";position:absolute;left:12px;top:8px;font-size:19px;color:#d8b4bd;opacity:.72}
+.quick b{color:#788b72}
+.progress-card{background:linear-gradient(110deg,#fffdfa,#f4f6ef)}
+.progress-track{background:#f0e9e6;border:1px solid #eee4e0}
+.progress-track span{background:linear-gradient(90deg,#c9d9bd,#91a786)}
+.btn,.smallbtn,.ghost,.tool-button,.period-choice{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn{background:linear-gradient(135deg,#82977a,#71876c);border-radius:14px;box-shadow:0 5px 12px rgba(113,135,108,.16)}
+.btn:hover,.smallbtn:hover,.ghost:hover,.tool-button:hover,.period-choice:hover{transform:translateY(-1px);filter:saturate(1.04)}
+.btn:active,.smallbtn:active,.ghost:active{transform:translateY(0)}
+.btn.soft{background:#f5e3e7;color:#895f6b}
+.smallbtn{background:#edf2e8;color:#667b60;border:1px solid #e0e9db;border-radius:999px}
+.ghost{background:#fffdfa;border-color:#eadfdd;border-radius:999px}
+input,textarea,select,.field,.task-composer input,.task-composer select{border-color:#eee2df;background:#fffefa;border-radius:14px;color:#574b4f}
+input:focus,textarea:focus,select:focus,.field:focus{border-color:#d7aeb8!important;box-shadow:0 0 0 3px rgba(231,185,196,.18)}
+.task,.task-row,.habit-item{border-color:#f0e7e3}
+.task input,.task-row input,.habit-item input{accent-color:#879b7d}
+.mood button{border-radius:15px;background:#fff8f6;border-color:#f0e2df;transition:.18s ease}
+.mood button:hover,.mood button.selected{background:#f8e8eb;border-color:#e7b9c4;transform:translateY(-2px)}
+.cal-grid div{border-radius:15px;background:#fffefa;border-color:#f0e7e3}
+.cal-grid .today{background:#fff2f3;border-color:#dfabb8}
+.cal-grid .selected{background:#eaf1e5;border-color:#9aad91}
+.journal-canvas{border-radius:18px;border-color:#eadfdd;background-color:#fffdfa}
+.sticker-suggestions button{border-radius:13px;background:#fbf0f1;border:1px solid #f0dfe2}
+.period-hero{background:linear-gradient(115deg,#f8e8eb,#f0eaf6 55%,#eaf1e5);border:1px solid #fff;border-radius:28px}
+.period-kicker{color:#a27e88}
+.period-book{background:linear-gradient(135deg,#f7e9e7,#f0eaf3);border-color:#eadde1;border-radius:24px}
+.period-page{border-radius:19px;background:#fffdfa;border-color:#eee2df}
+.period-choice{border-radius:999px;background:#fbf5f1;border-color:#eee0dd}
+.period-choice.selected{background:#f6e3e8;border-color:#d8aeb8;color:#795965}
+.period-stats>div{background:#f8f5ef;border-color:#eee5df;border-radius:16px}
+.period-chip{background:#f7e9ec;color:#805e68;border-radius:999px}
+.section-title{color:#657b60}
+.subtle{color:#95858a}
+:focus-visible{outline:3px solid rgba(215,174,184,.55);outline-offset:2px}
+::selection{background:#f2dce2;color:#57464c}
+@media(max-width:900px){
+ .shell{background:transparent}
+ .sidebar{background:rgba(255,253,250,.97);border-radius:0 0 23px 23px;border-top:0;box-shadow:0 7px 22px rgba(126,91,96,.07)}
+ .brand{border-bottom:0}
+ .nav button.active{box-shadow:0 3px 10px rgba(180,139,145,.08)}
+ .hero{border-radius:23px}
+}
+@media(max-width:520px){
+ body{background-size:28px 28px,36px 36px,auto}
+ .shell{padding:0 0 12px}
+ .main{padding-inline:11px}
+ .topbar{padding:0 2px}
+ .hero{border-radius:22px;padding:19px 18px}
+ .hero:after{font-size:130px;top:-25px}
+ .hero:before{right:57%;font-size:26px}
+ .card{border-radius:21px}
+ .quick .card:after{font-size:15px;left:8px;top:5px}
+ .nav button{border-radius:999px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} .card,.nav button,.btn,.smallbtn,.ghost{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="logo" aria-label="ROZAN logo">
+      <svg viewBox="0 0 64 72" role="img" aria-hidden="true">
+        <path d="M8 64V25C8 12 18 5 32 5s24 7 24 20v39" fill="#f8f1e8" stroke="#788263" stroke-width="2.8"/>
+        <path d="M32 7v57M9 28h46" stroke="#d8c7b6" stroke-width="1.7"/>
+        <path d="M9 28c8-8 15-8 23 0 8-8 15-8 23 0" fill="none" stroke="#c58f91" stroke-width="2.2"/>
+        <path d="M32 58c-1-10 2-17 9-22" fill="none" stroke="#788263" stroke-width="2"/>
+        <path d="M38 40c-8-2-12-7-11-12 7 0 12 4 11 12Z" fill="#a9b49a"/>
+        <path d="M40 37c1-7 6-11 12-10-1 7-5 11-12 10Z" fill="#c6b7a7"/>
+        <circle cx="32" cy="24" r="3.2" fill="#d7a3a2"/>
+        <path d="M32 17c2 3 2 5 0 7-2-2-2-4 0-7Zm-7 7c3-1 5 0 7 2-3 2-5 1-7-2Zm14 0c-3-1-5 0-7 2 3 2 5 1 7-2Z" fill="#d7a3a2"/>
+        <path d="M5 65h54" stroke="#788263" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+    </div><div class="brandname">ROZAN<small>روزن · دریچه‌ای به زندگی بهتر</small></div></div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span><span data-i18n="home">خانه</span></button>
+    <button data-page="calendar"><span class="ico">▦</span><span data-i18n="calendar">تقویم</span></button>
+    <button data-page="daily"><span class="ico">☷</span><span data-i18n="daily">برنامه‌ریزی روزانه</span></button>
+    <button data-page="goals"><span class="ico">✧</span><span data-i18n="goals">اهداف</span></button>
+    <button data-page="vision"><span class="ico">❀</span><span data-i18n="vision">چشم‌انداز آینده</span></button>
+    <button data-page="journal"><span class="ico">▤</span><span data-i18n="journal">دفتر خاطرات</span></button>
+    <button data-page="period"><span class="ico">🌷</span><span data-i18n="period_nav">عادت ماهیانه</span></button>
+    <button data-page="settings"><span class="ico">⚙</span><span data-i18n="settings">تنظیمات</span></button>
+  </nav>
+  <div class="sidebar-foot">«زندگی از همین روزهای کوچک ساخته می‌شود.»<br>یک جای آرام برای روزهای تو 🌿</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div><div class="eyebrow" data-i18n="subtitle">دفتر کوچک زندگی تو</div><h1 id="pageTitle">خانه</h1></div><div class="top-actions"><button class="pill" id="todayBtn">امروز</button><div class="avatar">✿</div></div></header>
+
+  <section class="page active" id="home">
+    <div class="hero"><div><div class="eyebrow">ROZAN · YOUR LITTLE CORNER</div><h2 id="hello">سلام، به روزن خوش آمدی 🌷</h2><p>اینجا قرار نیست همه‌چیز بی‌نقص باشد؛ فقط کافی‌ست هر روز، کمی برای چیزهایی که دوستشان داری جا باز کنی.</p><div class="hero-date" id="heroDate"></div></div><div class="hero-art">🌿</div></div>
+    <div class="quick">
+      <div class="card"><b id="taskCount">۰</b><span>کارهای امروز</span></div><div class="card"><b id="goalCount">۰</b><span>هدف‌های فعال</span></div><div class="card"><b id="memoryCount">۰</b><span>خاطره‌ها</span></div>
+    </div>
+    <div class="card progress-card" aria-live="polite">
+      <div class="card-head"><div><h3>پیشرفت امروز</h3><p class="muted" id="progressCaption">هر قدم کوچک، بخشی از مسیر است.</p></div><strong id="progressPercent">۰٪</strong></div>
+      <div class="progress-track"><span id="progressFill"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="card-head"><h3>کارهای امروز</h3><button class="smallbtn" data-goto="daily">مشاهده برنامه</button></div><div id="homeTasks"></div></div>
+      <div class="card"><div class="card-head"><h3>حال‌وهوای امروز</h3><span class="muted">یک کلمه یا یک شکلک</span></div><div class="mood" id="homeMoods"><button data-mood="😊">😊</button><button data-mood="🌿">🌿</button><button data-mood="🥰">🥰</button><button data-mood="😴">😴</button><button data-mood="🌧️">🌧️</button></div><p class="muted" id="moodNote">هر حسی که داری، اینجا جاش هست.</p></div>
+      <div class="card"><div class="card-head"><h3>یادداشت کوتاه روز</h3><span>✎</span></div><textarea id="homeNote" placeholder="چیزی که دوست داری امروز یادت بماند..."></textarea><button class="btn" id="saveNote" style="margin-top:9px">ذخیره یادداشت</button></div>
+      <div class="card"><div class="card-head"><h3>تقویم کوچک</h3><button class="smallbtn" data-goto="calendar">تقویم کامل</button></div><div id="miniCalendar"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="calendar">
+    <h2 class="section-title">تقویم روزهای تو</h2><p class="subtle">بین تقویم‌ها جابه‌جا شو؛ رویدادها و خاطراتت سر جای خودشان می‌مانند.</p>
+    <div class="card">
+      <div class="calendar-head"><div class="cal-controls"><button class="ghost" id="prevMonth">‹</button><button class="ghost" id="nextMonth">›</button><button class="smallbtn" id="calToday">امروز</button></div><h2 id="calTitle"></h2><select id="calType" style="width:auto"><option value="persian">هجری شمسی</option><option value="islamic">هجری قمری</option><option value="gregory">میلادی</option></select></div>
+      <div class="muted" id="selectedDateLabel" style="margin-bottom:12px"></div><div class="cal-grid" id="calendarGrid"></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="card-head"><h3 id="selectedDayTitle">یادداشت‌های این روز</h3><button class="smallbtn" data-goto="daily">رفتن به برنامه روزانه</button></div><div id="dayEvents"></div></div>
+  </section>
+
+  <section class="page" id="daily">
+    <h2 class="section-title" data-i18n="planner_title">برنامه‌ی امروز</h2><p class="subtle" id="dailyDate"></p>
+    <div class="card ai-card">
+      <div class="card-head"><div><h3 data-i18n="smart_planner">دستیار برنامه‌ریز روزن</h3><p class="muted" data-i18n="smart_planner_desc">کارهایت را تعریف کن تا یک پیش‌نویس زمان‌بندی‌شده بسازیم.</p></div><span class="ai-mark">✦ AI</span></div>
+      <textarea id="aiRequest" placeholder="مثلاً: فردا ریاضی بخوانم، زبان تمرین کنم و عصر ورزش دارم..." rows="3"></textarea>
+      <div class="row ai-controls"><label class="muted" for="aiStart">شروع روز</label><input id="aiStart" type="time" value="08:00" class="field"><label class="muted" for="aiEnd">پایان روز</label><input id="aiEnd" type="time" value="21:00" class="field"></div>
+      <button class="btn" id="buildPlan" data-i18n="build_plan">ساخت پیش‌نویس برنامه</button><p class="muted ai-disclaimer" data-i18n="ai_local_note">نسخه فعلی از زمان‌بندی هوشمند محلی استفاده می‌کند؛ برای گفت‌وگوی آزاد در سطح ChatGPT باید سرویس هوش مصنوعی امن به سرور متصل شود.</p><div id="aiPreview"></div>
+    </div>
+    <div class="card planner-card">
+      <div class="planner-summary"><div><span class="muted" data-i18n="daily_progress">پیشرفت امروز</span><strong id="dailyPercent">۰٪</strong></div><div class="progress-track"><span id="dailyProgressFill"></span></div></div>
+      <div class="card-head"><h3 data-i18n="timeline_tasks">برنامه و کارها</h3><span class="muted" data-i18n="timeline_hint">زمان، اولویت و تیک انجام در یک فهرست</span></div>
+      <div id="taskList"></div>
+      <div class="task-composer">
+        <input id="taskInput" placeholder="عنوان کار یا فعالیت..." aria-label="عنوان کار">
+        <input id="taskTime" type="time" aria-label="زمان شروع" value="09:00">
+        <select id="taskPriority" aria-label="اولویت"><option value="normal">عادی</option><option value="high">مهم</option><option value="urgent">ضروری</option></select>
+        <input id="taskDuration" type="number" min="5" max="600" step="5" value="30" aria-label="مدت به دقیقه">
+        <button class="btn" id="addTask">افزودن</button>
+      </div>
+      <div class="muted duration-note" data-i18n="duration_note">مدت بر حسب دقیقه است. برای کار بدون ساعت، زمان را خالی کن.</div>
+    </div>
+    <div class="two">
+      <div class="card"><h3 style="margin-bottom:12px" data-i18n="free_note">یادداشت آزاد</h3><textarea id="dailyNote" placeholder="فکرها، ایده‌ها و هرچه در ذهن داری..."></textarea><button class="btn" id="saveDailyNote" style="margin-top:9px">ذخیره</button></div>
+      <div class="card"><h3 style="margin-bottom:12px" data-i18n="gratitude_today">قدردانی امروز</h3><textarea id="gratitude" placeholder="امروز بابت چه چیزی سپاسگزاری؟"></textarea><button class="btn" id="saveGratitude" style="margin-top:9px">ذخیره</button></div>
+    </div>
+    <div class="two extra-tools">
+      <div class="card"><div class="card-head"><h3 data-i18n="habit_tracker">ردیاب عادت‌ها</h3><span class="muted">✿</span></div><div class="addline"><input id="habitInput" placeholder="عادت تازه، مثل مطالعه یا پیاده‌روی"><button class="btn" id="addHabit">+</button></div><div id="habitList" class="stack"></div></div>
+      <div class="card"><div class="card-head"><h3 data-i18n="focus_timer">تایمر تمرکز</h3><span class="muted" data-i18n="focus_hint">۲۵ دقیقه تمرکز · ۵ دقیقه استراحت</span></div><div class="focus-clock" id="focusClock">25:00</div><div class="row"><button class="btn" id="focusStart">شروع</button><button class="ghost" id="focusPause">مکث</button><button class="ghost" id="focusReset">بازنشانی</button></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="goals">
+    <h2 class="section-title">آرزوها، هدف‌ها و قدم‌ها</h2><p class="subtle">قرار نیست با کسی مسابقه بدهی. اینجا فقط مسیر خودت را ثبت می‌کنی.</p>
+    <div class="card"><div class="addline"><input id="goalInput" placeholder="دوست داری به چه چیزی برسی؟"><button class="btn" id="addGoal">ثبت هدف</button></div></div><div id="goalList" class="stack" style="margin-top:15px"></div>
+  </section>
+
+  <section class="page" id="vision">
+    <h2 class="section-title">چشم‌انداز آینده</h2><p class="subtle">تصویری از زندگی‌ای که دوست داری آرام‌آرام بسازی.</p>
+    <div class="two"><div class="card"><h3 style="margin-bottom:12px">نامه‌ای به خودِ آینده</h3><textarea id="futureLetter" style="min-height:220px" placeholder="سلام به منِ آینده..."></textarea><button class="btn" id="saveLetter" style="margin-top:9px">ذخیره نامه</button></div><div class="card"><h3 style="margin-bottom:12px">تابلوی الهام</h3><p class="subtle">یک تصویر یا نشانی تصویر الهام‌بخش اضافه کن.</p><input id="visionUrl" class="field" placeholder="https://..."><button class="btn" id="addVision" style="margin-top:9px">افزودن تصویر</button><div id="visionBoard" class="stack" style="margin-top:15px"></div></div></div>
+  </section>
+
+  <section class="page" id="journal">
+    <h2 class="section-title">دفتر خاطرات</h2><p class="subtle">بعضی روزها ارزش این را دارند که جایی برای همیشه بمانند.</p>
+    <div class="card journal-card">
+      <input id="journalTitle" class="field" placeholder="عنوان خاطره" style="margin-bottom:12px">
+      <div class="journal-tools">
+        <label class="tool-button" for="journalPhoto">＋ عکس</label>
+        <input id="journalPhoto" type="file" accept="image/*" multiple hidden>
+        <span class="muted" data-i18n="journal_tools_hint">صفحه‌ی نقطه‌نقطه‌ای تو</span><button type="button" class="tool-button" id="photoSmaller">− عکس</button><button type="button" class="tool-button" id="photoLarger">＋ عکس</button>
+      </div>
+      <div id="journalCanvas" class="journal-canvas" contenteditable="true" spellcheck="true" data-placeholder="اینجا بنویس، عکس بچسبان و صفحه‌ات را با استیکرها بساز..."></div>
+      <div class="sticker-panel">
+        <div class="sticker-heading"><strong data-i18n="sticker_suggestions">استیکرهای پیشنهادی روزن</strong><span class="muted" data-i18n="sticker_hint">برای اضافه‌کردن لمس کن</span></div>
+        <div id="stickerSuggestions" class="sticker-suggestions">
+          <button type="button" data-sticker="🌷">🌷</button><button type="button" data-sticker="🍄">🍄</button>
+          <button type="button" data-sticker="🦋">🦋</button><button type="button" data-sticker="🌿">🌿</button>
+          <button type="button" data-sticker="☁️">☁️</button><button type="button" data-sticker="⭐">⭐</button>
+          <button type="button" data-sticker="🧺">🧺</button><button type="button" data-sticker="💌">💌</button><button type="button" data-sticker="୨୧">୨୧</button><button type="button" data-sticker="✿">✿</button><button type="button" data-sticker="☾">☾</button><button type="button" data-sticker="𓍯">𓍯</button><button type="button" data-sticker="♡">♡</button><button type="button" data-sticker="❀">❀</button>
+        </div>
+        <p class="muted sticker-recommendation" id="stickerRecommendation">برای یک روز آرام، برگ و گل را امتحان کن 🌿</p>
+      </div>
+      <div class="row journal-save-row" style="justify-content:space-between;margin-top:13px"><span class="muted" id="journalDate"></span><button class="btn" id="saveJournal">ثبت در دفتر</button></div>
+    </div>
+    <div class="journal-search-wrap"><input id="journalSearch" class="field" type="search" placeholder="جست‌وجو در عنوان و متن خاطره‌ها..." aria-label="جست‌وجو در خاطرات"></div>
+    <div id="journalList" class="stack" style="margin-top:15px"></div>
+  </section>
+
+
+  <section class="page" id="period">
+    <div class="period-hero">
+      <div><span class="period-kicker" data-p="kicker">چرخه‌ی تو، با مهربانی و بدون قضاوت</span>
+      <h2 data-p="title">عادت ماهیانه 🌷</h2>
+      <p data-p="intro">اینجا می‌توانی تاریخ‌ها و حال‌وهوای هر روزت را خصوصی ثبت کنی. پیش‌بینی‌ها تقریبی‌اند و بدن هر کسی ریتم خودش را دارد.</p></div>
+      <div class="period-flower">🌸</div>
+    </div>
+    <div class="period-grid">
+      <div class="card">
+        <div class="card-head"><h3 data-p="cycle_setup">تنظیم چرخه</h3><span class="muted" data-p="estimate">محاسبه‌ی تقریبی</span></div>
+        <label class="period-label" for="periodLastStart" data-p="last_start">اولین روز آخرین پریود</label>
+        <input class="field" type="date" id="periodLastStart">
+        <div class="period-input-row">
+          <div><label class="period-label" for="periodCycleLength" data-p="cycle_length">فاصله‌ی معمول بین شروع دو پریود (روز)</label><input class="field" id="periodCycleLength" type="number" min="15" max="45" value="28"></div>
+          <div><label class="period-label" for="periodBleedLength" data-p="bleed_length">مدت معمول خون‌ریزی (روز)</label><input class="field" id="periodBleedLength" type="number" min="1" max="10" value="5"></div>
+        </div>
+        <button class="btn" id="savePeriodSetup" style="margin-top:12px" data-p="calculate">محاسبه و ذخیره</button>
+        <p class="muted period-small" data-p="setup_note">اگر چرخه‌ها هنوز منظم نیستند، اشکالی ندارد؛ این فقط یک تخمین است.</p>
+      </div>
+      <div class="card period-result">
+        <div class="card-head"><h3 data-p="your_cycle">نمای چرخه‌ی تو</h3><span>✿</span></div>
+        <div class="period-stats">
+          <div><span data-p="cycle_day">روز چرخه</span><strong id="periodCycleDay">—</strong></div>
+          <div><span data-p="next_period">شروع احتمالی بعدی</span><strong id="periodNextDate">—</strong></div>
+          <div><span data-p="days_left">روزهای باقی‌مانده (تقریبی)</span><strong id="periodDaysLeft">—</strong></div>
+        </div>
+        <p id="periodStatus" class="period-status" data-p="add_date_hint">برای دیدن تخمین، تاریخ شروع آخرین پریودت را وارد کن.</p>
+      </div>
+    </div>
+    <div class="card period-log-card">
+      <div class="card-head"><div><h3 data-p="daily_checkin">ثبت حال امروز</h3><p class="muted" data-p="checkin_desc">هر موردی را که دوست داری انتخاب کن؛ لازم نیست همه‌چیز را ثبت کنی.</p></div><span>📝</span></div>
+      <label class="period-label" for="periodLogDate" data-p="log_date">تاریخ ثبت</label>
+      <input class="field period-date" type="date" id="periodLogDate">
+      <div class="period-book">
+        <div class="period-book-top"><span id="periodPageCount">۱ / ۵</span><span data-p="turn_pages">صفحه‌ها را ورق بزن</span></div>
+        <div class="period-page" id="periodSymptomPage">
+          <div class="period-page-icon" id="periodPageIcon">🩸</div>
+          <h3 id="periodPageTitle">خون‌ریزی و رنگ</h3>
+          <p id="periodPageDesc">اگر پریود هستی، شدت یا رنگ خون‌ریزی را انتخاب کن.</p>
+          <div id="periodChoices" class="period-choices"></div>
+        </div>
+        <div class="period-book-controls"><button class="ghost" id="periodPrevPage" type="button">‹ <span data-p="previous">قبلی</span></button><button class="smallbtn" id="periodNextPage" type="button"><span data-p="next">بعدی</span> ›</button></div>
+      </div>
+      <div class="period-selected-wrap"><strong data-p="selected_today">انتخاب‌های این روز</strong><div id="periodSelected" class="period-selected"><span class="muted" data-p="nothing_selected">هنوز چیزی انتخاب نشده.</span></div></div>
+      <label class="period-label" for="periodExtraNote" data-p="optional_note">یادداشت اختیاری</label>
+      <textarea id="periodExtraNote" rows="2" placeholder="مثلاً چیزی که دوست داری یادت بماند..."></textarea>
+      <button class="btn" id="savePeriodLog" style="margin-top:12px" data-p="save_day">ذخیره حال این روز</button>
+    </div>
+    <div class="two period-info-grid">
+      <div class="card"><h3 data-p="color_guide">راهنمای رنگ خون 🌷</h3><div class="period-guide-list">
+        <div><i class="blood-dot brown"></i><p><b data-p="brown_title">قهوه‌ای</b><span data-p="brown_desc">اغلب خون قدیمی‌تری است که آهسته‌تر خارج شده؛ به‌خصوص ابتدا یا انتهای پریود دیده می‌شود.</span></p></div>
+        <div><i class="blood-dot red"></i><p><b data-p="red_title">قرمز روشن</b><span data-p="red_desc">معمولاً خون تازه‌تر است و در روزهای خون‌ریزی رایج است.</span></p></div>
+        <div><i class="blood-dot pink"></i><p><b data-p="pink_title">صورتی</b><span data-p="pink_desc">ممکن است خون با ترشحات واژن مخلوط شده باشد یا خون‌ریزی سبک باشد.</span></p></div>
+        <div><i class="blood-dot dark"></i><p><b data-p="dark_title">قرمز تیره</b><span data-p="dark_desc">می‌تواند در جریان خون‌ریزی معمول دیده شود؛ رنگ به‌تنهایی علت را مشخص نمی‌کند.</span></p></div>
+      </div><p class="muted period-small" data-p="color_caution">رنگ به‌تنهایی برای تشخیص مشکل کافی نیست؛ به درد، بو، شدت و تغییرات غیرمعمول هم توجه کن.</p></div>
+      <div class="card"><h3 data-p="discharge_guide">ترشحات واژنی چه معنایی دارند؟</h3><div class="period-guide-list">
+        <div><i class="discharge-dot clear"></i><p><b data-p="clear_title">شفاف و کش‌دار</b><span data-p="clear_desc">در بعضی روزهای چرخه طبیعی است و ممکن است نزدیک زمان تخمک‌گذاری بیشتر شود.</span></p></div>
+        <div><i class="discharge-dot white"></i><p><b data-p="white_title">سفید یا شیری</b><span data-p="white_desc">اگر بوی تند، خارش یا درد ندارد، اغلب طبیعی است.</span></p></div>
+        <div><i class="discharge-dot yellow"></i><p><b data-p="yellow_title">زرد یا سبز</b><span data-p="yellow_desc">به‌ویژه همراه با بو، خارش یا سوزش بهتر است با پزشک یا پرستار مطرح شود.</span></p></div>
+      </div><p class="muted period-small" data-p="discharge_caution">ترشحات طبیعی در طول چرخه تغییر می‌کنند. اگر تغییر تازه و آزاردهنده‌ای دیدی، از یک بزرگسال مورداعتماد و متخصص سلامت کمک بگیر.</p></div>
+    </div>
+    <div class="card period-history-card"><div class="card-head"><h3 data-p="history_title">یادداشت‌های ثبت‌شده</h3><span class="muted" data-p="private_note">خصوصی روی همین دستگاه</span></div><div id="periodHistory" class="stack"><div class="empty" data-p="history_empty">هنوز روزی ثبت نشده است.</div></div></div>
+    <p class="period-disclaimer" data-p="health_note">این ابزار برای شناخت الگوی بدن و یادداشت‌برداری است، نه تشخیص پزشکی یا پیشگیری از بارداری. در سال‌های اول پس از شروع پریود، نامنظم بودن چرخه‌ها می‌تواند رایج باشد. اگر خون‌ریزی خیلی شدید، درد مختل‌کننده، سرگیجه یا نگرانی داری، با یک بزرگسال مورداعتماد و پزشک صحبت کن.</p>
+  </section>
+
+  <section class="page" id="settings">
+    <h2 class="section-title">تنظیمات روزن</h2><p class="subtle">روزن را به سلیقه‌ی خودت نزدیک‌تر کن.</p>
+    <div class="card settings-grid">
+      <div class="setting"><label>زبان رابط کاربری</label><select id="language"><option value="fa">فارسی</option><option value="en">English</option><option value="ar">العربية</option><option value="fr">Français</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ja">日本語</option></select></div>
+      <div class="setting"><label>تقویم پیش‌فرض</label><select id="defaultCalendar"><option value="persian">هجری شمسی</option><option value="islamic">هجری قمری</option><option value="gregory">میلادی</option></select></div>
+      <div class="setting"><label>روش تقویم قمری</label><select id="hijriMethod"><option value="islamic-umalqura">ام‌القری (محاسباتی)</option><option value="islamic">اسلامی (محاسباتی)</option></select><p class="muted">تاریخ قمری محاسباتی ممکن است با رؤیت محلی هلال یک روز اختلاف داشته باشد.</p></div>
+      <div class="setting"><label>نام نمایشی</label><input id="userName" class="field" placeholder="نامی که دوست داری"></div>
+      <div class="setting"><label>رنگ محیط</label><select id="theme"><option value="classic">کرم و زیتونی</option><option value="pink">صورتی ملایم</option><option value="sage">سبز مریم‌گلی</option><option value="lavender">یاسی</option><option value="ocean">اقیانوسی</option><option value="mocha">موکا</option><option value="cherry">آلبالویی</option><option value="midnight">مشکی نیمه‌شب</option></select></div>
+      <div class="setting"><label>هوش مصنوعی</label><p class="muted">برای فعال‌سازی دستیار مکالمه‌ای، باید یک API امن از طریق بک‌اند متصل شود. کلید API را داخل این فایل قرار نده.</p></div><div class="setting"><label>مدیریت اطلاعات</label><div class="data-actions"><button class="btn soft" id="exportData">دریافت نسخه پشتیبان</button><button class="ghost" id="importDataBtn">بازیابی نسخه پشتیبان</button><input id="importDataFile" type="file" accept="application/json,.json" hidden><button class="ghost danger-action" id="clearData">پاک‌کردن داده‌ها</button></div><p class="muted">پیشنهاد می‌کنیم هر چند وقت یک‌بار از اطلاعاتت نسخه پشتیبان بگیری.</p></div>
+    </div>
+    <p class="subtle" style="margin-top:15px">نسخه‌ی فعلی، نمونه‌ی اولیه‌ی فرانت‌اند است و داده‌ها را روی همین مرورگر ذخیره می‌کند. برای حساب کاربری، همگام‌سازی و امنیت چنددستگاهی باید بک‌اند و پایگاه داده متصل شوند.</p>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast">ذخیره شد 🌷</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY='rozan-v1';
+const todayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let data=JSON.parse(localStorage.getItem(KEY)||'{}');
+Object.assign(data,{tasks:data.tasks||{},schedules:data.schedules||{},notes:data.notes||{},gratitude:data.gratitude||{},moods:data.moods||{},goals:data.goals||[],journals:data.journals||[],vision:data.vision||[],settings:data.settings||{},letters:data.letters||{}});
+let currentDate=new Date(), selectedKey=todayKey();
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const toast=msg=>{let t=$('#toast');t.textContent=msg||'ذخیره شد 🌷';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)};
+const fmt=(d,cal='persian',opts={})=>{let c=cal==='islamic'?(data.settings.hijriMethod||'islamic-umalqura'):cal;try{return new Intl.DateTimeFormat(data.settings.language||'fa',{calendar:c,year:'numeric',month:'long',day:'numeric',...opts}).format(d)}catch(e){return d.toLocaleDateString()}};
+const dateParts=(d,cal)=>{let c=cal==='islamic'?(data.settings.hijriMethod||'islamic-umalqura'):cal;let parts=new Intl.DateTimeFormat('en-US-u-ca-'+c,{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);let o={};parts.forEach(p=>o[p.type]=p.value);return {y:+o.year,m:+o.month,d:+o.day}};
+const toKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseKey=k=>new Date(k+'T12:00:00');
+const today=new Date();
+function showPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#pageTitle').textContent=$(`[data-page="${id}"] [data-i18n]`)?.textContent||({home:'خانه',calendar:'تقویم',daily:'برنامه‌ریزی روزانه',goals:'اهداف',vision:'چشم‌انداز آینده',journal:'دفتر خاطرات',settings:'تنظیمات',period:'عادت ماهیانه'}[id]);if(id==='calendar')renderCalendar();if(id==='daily')renderDaily();if(id==='goals')renderGoals();if(id==='journal')renderJournals();if(id==='vision')renderVision();}
+$$('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));
+$('#todayBtn').onclick=$('#calToday').onclick=()=>{currentDate=new Date();selectedKey=todayKey();renderCalendar();toast('به امروز برگشتیم')};
+function dayTasks(k=todayKey()){return data.tasks[k]||[]}
+function renderHome(){
+ $('#heroDate').textContent=fmt(new Date(),'persian')+' · '+fmt(new Date(),'gregory');
+ $('#hello').textContent=`سلام${data.settings.userName?'، '+data.settings.userName:''}، به روزن خوش آمدی 🌷`;
+ $('#taskCount').textContent=dayTasks().length.toLocaleString('fa');$('#goalCount').textContent=data.goals.length.toLocaleString('fa');$('#memoryCount').textContent=data.journals.length.toLocaleString('fa');
+ $('#homeTasks').innerHTML=dayTasks().length?dayTasks().slice(0,4).map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-home-task="${i}"><span class="taskname">${esc(t.text)}</span></div>`).join(''):'<div class="empty">هنوز کاری برای امروز ثبت نکرده‌ای 🌱</div>';
+ $$('[data-home-task]').forEach(x=>x.onchange=()=>toggleTask(+x.dataset.homeTask));
+ $('#homeNote').value=data.notes[todayKey()]||'';$('#moodNote').textContent=data.moods[todayKey()]?`حال‌وهوای ثبت‌شده: ${data.moods[todayKey()]}`:'هر حسی که داری، اینجا جاش هست.';
+ $$('[data-mood]').forEach(b=>b.classList.toggle('selected',data.moods[todayKey()]===b.dataset.mood));
+ $('#miniCalendar').innerHTML=`<div class="muted">${fmt(new Date(),'persian',{month:'long',year:'numeric'})}</div><div class="subtle">${fmt(new Date(),'gregory',{weekday:'long',day:'numeric',month:'long'})}</div>`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#saveNote').onclick=()=>{data.notes[todayKey()]=$('#homeNote').value;save();toast()};
+$$('[data-mood]').forEach(b=>b.onclick=()=>{data.moods[todayKey()]=b.dataset.mood;save();renderHome()});
+function renderDaily(){
+ let k=todayKey();$('#dailyDate').textContent=fmt(new Date(),'persian')+' · '+fmt(new Date(),'gregory');$('#journalDate').textContent=fmt(new Date(),'persian');
+ $('#taskList').innerHTML=dayTasks().length?dayTasks().map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-task="${i}"><span class="taskname">${esc(t.text)}</span><button class="smallbtn" data-del-task="${i}">حذف</button></div>`).join(''):'<div class="empty">فهرستت هنوز خالی است.</div>';
+ $$('[data-task]').forEach(x=>x.onchange=()=>toggleTask(+x.dataset.task));$$('[data-del-task]').forEach(x=>x.onclick=()=>{data.tasks[k].splice(+x.dataset.delTask,1);save();renderDaily();renderHome()});
+ $('#scheduleList').innerHTML=(data.schedules[k]||[]).map((s,i)=>`<div class="task"><span class="muted">${esc(s.time||'--:--')}</span><span class="taskname">${esc(s.text)}</span><button class="smallbtn" data-del-s="${i}">حذف</button></div>`).join('')||'<div class="empty">هنوز فعالیتی زمان‌بندی نشده.</div>';
+ $$('[data-del-s]').forEach(x=>x.onclick=()=>{data.schedules[k].splice(+x.dataset.delS,1);save();renderDaily()});
+ $('#dailyNote').value=data.notes['free-'+k]||'';$('#gratitude').value=data.gratitude[k]||'';
+}
+function toggleTask(i){let a=dayTasks();a[i].done=!a[i].done;data.tasks[todayKey()]=a;save();renderDaily();renderHome()}
+$('#addTask').onclick=()=>{let v=$('#taskInput').value.trim();if(!v)return;(data.tasks[todayKey()]??=[]).push({text:v,done:false});$('#taskInput').value='';save();renderDaily();renderHome()};
+$('#taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addTask').click()});
+// Legacy separate schedule input removed: timed activities now live in the unified task list.
+$('#saveDailyNote').onclick=()=>{data.notes['free-'+todayKey()]=$('#dailyNote').value;save();toast()};
+$('#saveGratitude').onclick=()=>{data.gratitude[todayKey()]=$('#gratitude').value;save();toast()};
+let calType='persian';
+function renderCalendar(){
+ calType=$('#calType').value||data.settings.defaultCalendar||'persian';let ymd=dateParts(currentDate,calType),monthName=fmt(currentDate,calType,{month:'long',year:'numeric'});$('#calTitle').textContent=monthName;
+ $('#selectedDateLabel').textContent='تاریخ انتخاب‌شده: '+fmt(parseKey(selectedKey),'persian')+' · '+fmt(parseKey(selectedKey),'islamic')+' · '+fmt(parseKey(selectedKey),'gregory');
+ let first=new Date(currentDate);first.setDate(1);let offset=(first.getDay()+1)%7; // شنبه-first
+ let start=new Date(first);start.setDate(first.getDate()-offset);
+ let cells='';['ش','ی','د','س','چ','پ','ج'].forEach(w=>cells+=`<div class="weekday">${w}</div>`);
+ for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=toKey(d),p=dateParts(d,calType),same=p.m===ymd.m;let classes=[same?'':'other',key===todayKey()?'today':'',key===selectedKey?'selected':'',data.tasks[key]?.length||data.journals.some(j=>j.date===key)?'has':''].join(' ');cells+=`<div class="${classes}" data-day="${key}">${p.d}${(data.tasks[key]?.length||data.journals.some(j=>j.date===key))?'<span class="eventdot"></span>':''}</div>`}
+ $('#calendarGrid').innerHTML=cells;$$('[data-day]').forEach(x=>x.onclick=()=>{selectedKey=x.dataset.day;$('#selectedDayTitle').textContent='یادداشت‌های '+fmt(parseKey(selectedKey),'persian');renderCalendar()});
+ $('#dayEvents').innerHTML=(data.tasks[selectedKey]||[]).map(t=>`<div class="task"><span class="taskname">${t.done?'✓ ':''}${esc(t.text)}</span></div>`).join('')||'<div class="empty">برای این روز هنوز برنامه‌ای ثبت نشده است.</div>';
+}
+$('#prevMonth').onclick=()=>{currentDate.setMonth(currentDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{currentDate.setMonth(currentDate.getMonth()+1);renderCalendar()};$('#calType').onchange=()=>{data.settings.defaultCalendar=$('#calType').value;save();renderCalendar()};
+function renderGoals(){$('#goalList').innerHTML=data.goals.map((g,i)=>`<div class="card"><div class="card-head"><h3>${esc(g.text)}</h3><button class="smallbtn" data-del-goal="${i}">حذف</button></div><div class="row"><input type="range" min="0" max="100" value="${g.progress||0}" data-progress="${i}" style="flex:1;accent-color:var(--olive)"><b>${(g.progress||0).toLocaleString('fa')}٪</b></div><div class="goalbar"><i style="width:${g.progress||0}%"></i></div></div>`).join('')||'<div class="card empty">هنوز هدفی ثبت نکرده‌ای. اولین آرزویت را اینجا بنویس ✨</div>';
+ $$('[data-del-goal]').forEach(b=>b.onclick=()=>{data.goals.splice(+b.dataset.delGoal,1);save();renderGoals();renderHome()});$$('[data-progress]').forEach(b=>b.oninput=()=>{data.goals[+b.dataset.progress].progress=+b.value;save();renderGoals()})}
+$('#addGoal').onclick=()=>{let v=$('#goalInput').value.trim();if(!v)return;data.goals.push({text:v,progress:0});$('#goalInput').value='';save();renderGoals();renderHome()};
+function renderJournals(){$('#journalList').innerHTML=data.journals.slice().reverse().map((j,ri)=>`<div class="entry"><div class="card-head"><strong>${esc(j.title||'یک روز به‌یادماندنی')}</strong><button class="smallbtn" data-del-j="${data.journals.length-1-ri}">حذف</button></div><div class="muted">${fmt(parseKey(j.date),'persian')} · ${fmt(parseKey(j.date),'gregory')}</div><p>${esc(j.body)}</p></div>`).join('')||'<div class="card empty">صفحه‌های دفترت منتظر اولین خاطره‌اند 🌷</div>';
+ $$('[data-del-j]').forEach(b=>b.onclick=()=>{data.journals.splice(+b.dataset.delJ,1);save();renderJournals();renderHome()})}
+$('#saveJournal').onclick=()=>{let body=$('#journalBody').value.trim();if(!body)return;data.journals.push({title:$('#journalTitle').value.trim(),body,date:todayKey()});$('#journalTitle').value='';$('#journalBody').value='';save();renderJournals();renderHome();toast('خاطره‌ات در دفتر ماند 🌷')};
+function renderVision(){$('#futureLetter').value=data.letters.future||'';$('#visionBoard').innerHTML=data.vision.map((u,i)=>`<div class="entry"><img src="${esc(u)}" alt="تصویر الهام‌بخش" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px" onerror="this.style.display='none'"><button class="smallbtn" data-del-v="${i}" style="margin-top:8px">حذف تصویر</button></div>`).join('')||'<div class="empty">اینجا جای تصویرهایی است که به تو انگیزه می‌دهند.</div>';$$('[data-del-v]').forEach(b=>b.onclick=()=>{data.vision.splice(+b.dataset.delV,1);save();renderVision()})}
+$('#saveLetter').onclick=()=>{data.letters.future=$('#futureLetter').value;save();toast()};$('#addVision').onclick=()=>{let u=$('#visionUrl').value.trim();if(!u)return;data.vision.push(u);$('#visionUrl').value='';save();renderVision()};
+const translations={en:{home:'Home',calendar:'Calendar',daily:'Daily planner',goals:'Goals',vision:'Vision board',journal:'Journal',settings:'Settings',period_nav:'Period tracker',subtitle:'Your little life journal'},fr:{home:'Accueil',calendar:'Calendrier',daily:'Plan du jour',goals:'Objectifs',vision:'Vision',journal:'Journal',settings:'Réglages',period_nav:'Suivi des règles',subtitle:'Votre petit journal de vie'},it:{home:'Home',calendar:'Calendario',daily:'Piano giornaliero',goals:'Obiettivi',vision:'Visione',journal:'Diario',settings:'Impostazioni',period_nav:'Ciclo mestruale'},tr:{home:'Ana sayfa',calendar:'Takvim',daily:'Günlük plan',goals:'Hedefler',vision:'Hayal panosu',journal:'Günlük',settings:'Ayarlar',period_nav:'Adet takibi'},ar:{home:'الرئيسية',calendar:'التقويم',daily:'المخطط اليومي',goals:'الأهداف',vision:'لوحة الرؤية',journal:'المذكرات',settings:'الإعدادات',period_nav:'متابعة الدورة'},zh:{home:'首页',calendar:'日历',daily:'每日计划',goals:'目标',vision:'愿景板',journal:'日记',settings:'设置',period_nav:'月经周期'},ko:{home:'홈',calendar:'달력',daily:'일일 계획',goals:'목표',vision:'비전 보드',journal:'일기',settings:'설정',period_nav:'생리 기록'},ja:{home:'ホーム',calendar:'カレンダー',daily:'デイリープラン',goals:'目標',vision:'ビジョンボード',journal:'日記',settings:'設定',period_nav:'生理周期'}};
+function applyLanguage(){let lang=data.settings.language||'fa',rtl=['fa','ar'].includes(lang);document.documentElement.lang=lang;document.documentElement.dir=rtl?'rtl':'ltr';$$('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;el.textContent=lang==='fa'?({home:'خانه',calendar:'تقویم',daily:'برنامه‌ریزی روزانه',goals:'اهداف',vision:'چشم‌انداز آینده',journal:'دفتر خاطرات',settings:'تنظیمات',subtitle:'دفتر کوچک زندگی تو'}[k]):(translations[lang]?.[k]||el.textContent)});$('#language').value=lang}
+$('#language').onchange=()=>{
+      data.settings.language=$('#language').value;save();
+      applyLanguage();translateInterface();
+      renderHome();renderDaily();renderCalendar();renderGoals();renderJournals();renderVision();
+      showPage(document.querySelector('.page.active')?.id||'home');
+    };
+$('#defaultCalendar').onchange=()=>{data.settings.defaultCalendar=$('#defaultCalendar').value;$('#calType').value=$('#defaultCalendar').value;save();renderCalendar()};
+$('#hijriMethod').onchange=()=>{data.settings.hijriMethod=$('#hijriMethod').value;save();renderCalendar()};
+$('#userName').onchange=()=>{data.settings.userName=$('#userName').value;save();renderHome()};
+$('#theme').onchange=()=>{let t=$('#theme').value;document.documentElement.style.setProperty('--bg',t==='pink'?'#f7eded':t==='sage'?'#edf1e8':'#f5eee5');document.documentElement.style.setProperty('--olive',t==='pink'?'#9b777b':t==='sage'?'#71836b':'#7d8663');data.settings.theme=t;save()};
+$('#exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rozan-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('#clearData').onclick=()=>{if(confirm('همه اطلاعات ذخیره‌شده در این مرورگر پاک شود؟')){localStorage.removeItem(KEY);location.reload()}};
+function init(){if(data.settings.language)$('#language').value=data.settings.language;if(data.settings.defaultCalendar){$('#defaultCalendar').value=data.settings.defaultCalendar;$('#calType').value=data.settings.defaultCalendar}if(data.settings.hijriMethod)$('#hijriMethod').value=data.settings.hijriMethod;if(data.settings.userName)$('#userName').value=data.settings.userName;if(data.settings.theme){$('#theme').value=data.settings.theme;$('#theme').dispatchEvent(new Event('change'))}applyLanguage();renderHome();renderDaily();renderCalendar();renderGoals();renderJournals();renderVision()}
+
+// Journal studio: dotted paper, photo memories and suggested stickers.
+function safeJournalMarkup(markup){
+  const doc=new DOMParser().parseFromString(markup,'text/html');
+  const allowed=new Set(['DIV','P','BR','IMG','SPAN','B','STRONG','I','EM']);
+  function clean(node){
+    [...node.childNodes].forEach(ch=>{
+      if(ch.nodeType===Node.TEXT_NODE)return;
+      if(ch.nodeType!==Node.ELEMENT_NODE){ch.remove();return;}
+      if(!allowed.has(ch.tagName)){const frag=document.createDocumentFragment();while(ch.firstChild)frag.append(ch.firstChild);ch.replaceWith(frag);return;}
+      [...ch.attributes].forEach(a=>{
+        if(ch.tagName==='IMG'&&a.name==='src'&&a.value.startsWith('data:image/'))return;
+        if(ch.tagName==='IMG'&&a.name==='style'&&/^(width:\s*\d+(?:px|%);?\s*height:\s*auto;?)$/.test(a.value))return;
+        if(ch.tagName==='SPAN'&&a.name==='class'&&a.value==='journal-sticker')return;
+        ch.removeAttribute(a.name);
+      });
+      if(ch.tagName==='IMG'){
+        if(!ch.getAttribute('src')?.startsWith('data:image/')){ch.remove();return;}
+        ch.setAttribute('alt','Journal photo');
+      }
+      clean(ch);
+    });
+  }
+  clean(doc.body);return doc.body.innerHTML;
+}
+function renderJournals(){
+  const list=$('#journalList');
+  list.innerHTML=data.journals.slice().reverse().map((j,ri)=>{
+    const index=data.journals.length-1-ri;
+    return `<div class="entry"><div class="card-head"><strong>${esc(j.title||'یک روز به‌یادماندنی')}</strong><button class="smallbtn" data-del-j="${index}">حذف</button></div>
+      <div class="muted">${fmt(parseKey(j.date),'persian')} · ${fmt(parseKey(j.date),'gregory')}</div>
+      <div class="journal-entry-content">${safeJournalMarkup(j.content||`<p>${esc(j.body||'')}</p>`)}</div></div>`;
+  }).join('')||'<div class="card empty">صفحه‌های دفترت منتظر اولین خاطره‌اند 🌷</div>';
+  $$('[data-del-j]').forEach(b=>b.onclick=()=>{data.journals.splice(+b.dataset.delJ,1);save();renderJournals();renderHome()});
+  $('#journalDate').textContent=fmt(new Date(),'persian');
+}
+function insertJournalSticker(sticker){
+  const canvas=$('#journalCanvas');canvas.focus();
+  const span=document.createElement('span');span.className='journal-sticker';span.textContent=sticker;
+  const sel=window.getSelection();
+  if(sel&&sel.rangeCount&&canvas.contains(sel.anchorNode)){
+    const range=sel.getRangeAt(0);range.deleteContents();range.insertNode(span);range.setStartAfter(span);range.collapse(true);sel.removeAllRanges();sel.addRange(range);
+  }else canvas.append(span);
+  canvas.append(document.createTextNode(' '));
+}
+$$('[data-sticker]').forEach(b=>b.addEventListener('click',()=>insertJournalSticker(b.dataset.sticker)));
+$('#journalPhoto').addEventListener('change',async e=>{
+  const files=[...e.target.files||[]];const canvas=$('#journalCanvas');
+  for(const file of files){
+    if(!file.type.startsWith('image/'))continue;
+    const dataUrl=await new Promise(resolve=>{
+      const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(file);
+    });
+    const img=new Image();
+    await new Promise(resolve=>{img.onload=resolve;img.onerror=resolve;img.src=dataUrl});
+    let finalUrl=dataUrl;
+    if(img.width&&img.height){
+      const scale=Math.min(1,1200/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);finalUrl=c.toDataURL('image/jpeg',.78);
+    }
+    const image=document.createElement('img');image.src=finalUrl;image.alt='Journal photo';
+    canvas.append(image,document.createTextNode(' '));
+  }
+  e.target.value='';
+});
+$('#saveJournal').onclick=()=>{
+  const content=safeJournalMarkup($('#journalCanvas').innerHTML);
+  const body=$('#journalCanvas').innerText.trim();
+  if(!body&&!content.includes('<img'))return;
+  data.journals.push({title:$('#journalTitle').value.trim(),content,date:todayKey()});
+  $('#journalTitle').value='';$('#journalCanvas').innerHTML='';
+  save();renderJournals();renderHome();toast('خاطره‌ات در دفتر ماند 🌷');
+};
+function suggestStickers(){
+  const recs=['🌷','🌿','🍄','🦋','☁️','⭐','🧺','💌'];
+  const mood=data.moods[todayKey()];
+  const picks=mood==='🌧️'?['☁️','🌷','💌','🦋']:mood==='😴'?['☁️','🌿','⭐','🍄']:mood==='🥰'?['💌','🌷','🦋','⭐']:recs.slice(0,4);
+  $('#stickerRecommendation').textContent=(data.settings.language==='en'?'Suggested for today: ':'پیشنهاد امروز: ')+picks.join('  ');
+}
+const originalRenderHome=renderHome;
+renderHome=function(){originalRenderHome();suggestStickers()};
+
+
+// ROZAN 2.0 planner migration: merge legacy timed schedules into the task list once.
+function migratePlannerData(){
+  if(data.settings.plannerV2)return;
+  Object.keys(data.schedules||{}).forEach(day=>{
+    const old=data.schedules[day]||[];const tasks=data.tasks[day]||(data.tasks[day]=[]);
+    old.forEach(item=>{if(!tasks.some(t=>t.text===item.text&&t.time===item.time))tasks.push({text:item.text,done:false,time:item.time||'',priority:'normal',duration:30})});
+  });
+  data.settings.plannerV2=true;save();
+}
+migratePlannerData();
+function priorityLabel(p){return p==='urgent'?'ضروری':p==='high'?'مهم':'عادی'}
+function renderDaily(){
+ const k=todayKey(),tasks=dayTasks();$('#dailyDate').textContent=fmt(new Date(),'persian')+' · '+fmt(new Date(),'gregory');$('#journalDate').textContent=fmt(new Date(),'persian');
+ const sorted=tasks.map((t,i)=>({...t,_i:i})).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+ $('#taskList').innerHTML=sorted.length?sorted.map(t=>`<div class="task-row ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-v2-task="${t._i}" aria-label="انجام شد"><span class="task-time">${esc(t.time||'بدون ساعت')}</span><div><div class="taskname">${esc(t.text)}</div><div class="task-meta"><span class="priority ${esc(t.priority||'normal')}">${priorityLabel(t.priority)}</span><span class="task-duration">${Number(t.duration||30)} دقیقه</span></div></div><button class="smallbtn" data-v2-del="${t._i}">حذف</button></div>`).join(''):'<div class="empty">هنوز کاری ثبت نکرده‌ای. اولین قدمت را اضافه کن 🌱</div>';
+ $$('[data-v2-task]').forEach(x=>x.onchange=()=>{tasks[+x.dataset.v2Task].done=x.checked;save();renderDaily();renderHome()});
+ $$('[data-v2-del]').forEach(x=>x.onclick=()=>{tasks.splice(+x.dataset.v2Del,1);save();renderDaily();renderHome()});
+ const pct=tasks.length?Math.round(tasks.filter(t=>t.done).length/tasks.length*100):0;$('#dailyPercent').textContent=pct.toLocaleString(data.settings.language||'fa')+'٪';$('#dailyProgressFill').style.width=pct+'%';
+ $('#dailyNote').value=data.notes['free-'+k]||'';$('#gratitude').value=data.gratitude[k]||'';renderHabits();
+}
+$('#addTask').onclick=()=>{const text=$('#taskInput').value.trim();if(!text)return;(data.tasks[todayKey()]??=[]).push({text,done:false,time:$('#taskTime').value,priority:$('#taskPriority').value,duration:Math.max(5,Math.min(600,Number($('#taskDuration').value)||30))});$('#taskInput').value='';save();renderDaily();renderHome()};
+$('#taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addTask').click()});
+// Preserve old home checkbox behavior with the unified task records.
+function renderHomeV2(){const old=renderHome;old();$('#taskCount').textContent=dayTasks().length.toLocaleString(data.settings.language||'fa')}
+const oldHomeRender=renderHome;renderHome=function(){oldHomeRender()};
+// Local smart scheduling helper: transparent heuristics, not a remote conversational AI model.
+function parseTasksFromRequest(raw){
+ const cleaned=raw.replace(/[،؛]/g,',').replace(/\s+و\s+/g,',');
+ let chunks=cleaned.split(/[,.\n]+/).map(x=>x.trim()).filter(Boolean);
+ const verbs=['باید','لازم است','می‌خوام','میخواهم','انجام','بخونم','بخوانم','تمرین کنم','مرتب کنم','مطالعه کنم'];
+ chunks=chunks.map(x=>x.replace(/^(فردا|امروز|امشب|بعدازظهر|صبح)\s*/,'').trim()).filter(x=>x.length>1);
+ return [...new Set(chunks)].slice(0,12).map(text=>({text:text.replace(/^(باید|لازم است)\s*/,''),done:false,priority:/امتحان|تحویل|ضروری|فوری/.test(text)?'high':'normal',duration:/ریاضی|فیزیک|شیمی|مطالعه|بخوانم|بخونم/.test(text)?50:30}));
+}
+function makeDraft(){
+ const raw=$('#aiRequest').value.trim();if(!raw){toast('اول کارهایت را بنویس.');return}
+ const items=parseTasksFromRequest(raw);if(!items.length){toast('نتوانستم کاری از متن تشخیص بدهم؛ کارها را با ویرگول جدا کن.');return}
+ let [h,m]=$('#aiStart').value.split(':').map(Number),end=$('#aiEnd').value.split(':').map(Number),cursor=h*60+m,endMin=end[0]*60+end[1];
+ const draft=[];items.forEach((item,i)=>{if(cursor+item.duration>endMin)cursor=Math.max(h*60+m,endMin-item.duration);draft.push({...item,time:String(Math.floor(cursor/60)).padStart(2,'0')+':'+String(cursor%60).padStart(2,'0')});cursor+=item.duration+10});
+ window.rozanPlanDraft=draft;
+ $('#aiPreview').innerHTML='<div class="ai-preview"><strong>پیش‌نویس برنامه</strong>'+draft.map(t=>`<div class="task"><span class="task-time">${t.time}</span><span class="taskname">${esc(t.text)}</span><span class="task-duration">${t.duration} دقیقه</span></div>`).join('')+'<button class="btn" id="acceptAiPlan">افزودن به برنامه امروز</button></div>';
+ $('#acceptAiPlan').onclick=()=>{(data.tasks[todayKey()]??=[]).push(...window.rozanPlanDraft);save();$('#aiPreview').innerHTML='';$('#aiRequest').value='';renderDaily();renderHome();toast('برنامه به فهرست امروز اضافه شد 🌿')};
+}
+$('#buildPlan').addEventListener('click',makeDraft);
+// Habit tracker
+function renderHabits(){const habits=data.habits||[];data.habits=habits;const done=data.habitChecks?.[todayKey()]||[];$('#habitList').innerHTML=habits.map((h,i)=>`<label class="habit-item ${done.includes(i)?'done':''}"><input type="checkbox" data-habit="${i}" ${done.includes(i)?'checked':''}><span>${esc(h)}</span><button type="button" class="smallbtn" data-habit-del="${i}">×</button></label>`).join('')||'<div class="empty">اولین عادتت را اضافه کن.</div>';$$('[data-habit]').forEach(x=>x.onchange=()=>{const a=data.habitChecks||(data.habitChecks={});const list=a[todayKey()]||(a[todayKey()]=[]);const i=+x.dataset.habit;if(x.checked&&!list.includes(i))list.push(i);else a[todayKey()]=list.filter(n=>n!==i);save();renderHabits()});$$('[data-habit-del]').forEach(x=>x.onclick=()=>{data.habits.splice(+x.dataset.habit,1);save();renderHabits()})}
+$('#addHabit').onclick=()=>{const v=$('#habitInput').value.trim();if(!v)return;(data.habits||(data.habits=[])).push(v);$('#habitInput').value='';save();renderHabits()};
+// Focus timer, starts only after the user presses Start.
+let focusSeconds=25*60,focusInterval=null;function paintFocus(){$('#focusClock').textContent=String(Math.floor(focusSeconds/60)).padStart(2,'0')+':'+String(focusSeconds%60).padStart(2,'0')}
+$('#focusStart').onclick=()=>{if(focusInterval)return;focusInterval=setInterval(()=>{focusSeconds=Math.max(0,focusSeconds-1);paintFocus();if(!focusSeconds){clearInterval(focusInterval);focusInterval=null;toast('زمان تمرکز تمام شد؛ کمی استراحت کن 🌱')}},1000)};
+$('#focusPause').onclick=()=>{clearInterval(focusInterval);focusInterval=null};$('#focusReset').onclick=()=>{clearInterval(focusInterval);focusInterval=null;focusSeconds=25*60;paintFocus()};paintFocus();
+// Apply theme tokens consistently, including the new dark palette.
+function applyRozanTheme(t){const root=document.documentElement;root.dataset.theme=t==='classic'?'classic':t;const palettes={classic:['#f5eee5','#7d8663'],pink:['#f7eded','#9b777b'],sage:['#edf1e8','#71836b']};if(palettes[t]){root.style.setProperty('--bg',palettes[t][0]);root.style.setProperty('--olive',palettes[t][1])}else{root.style.removeProperty('--bg');root.style.removeProperty('--olive')}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=t==='midnight'?'#151619':getComputedStyle(root).getPropertyValue('--bg').trim()}
+const oldThemeHandler=$('#theme').onchange;$('#theme').onchange=()=>{data.settings.theme=$('#theme').value;applyRozanTheme(data.settings.theme);save()};
+if(data.settings.theme){$('#theme').value=data.settings.theme;applyRozanTheme(data.settings.theme)}
+// Journal image selection and size controls; saved markup retains dimensions.
+let selectedJournalPhoto=null;$('#journalCanvas').addEventListener('click',e=>{if(e.target.tagName==='IMG'){ $$('#journalCanvas img').forEach(i=>i.classList.remove('selected-photo'));selectedJournalPhoto=e.target;e.target.classList.add('selected-photo')}else{$$('#journalCanvas img').forEach(i=>i.classList.remove('selected-photo'));selectedJournalPhoto=null}});
+function resizeJournalPhoto(delta){if(!selectedJournalPhoto){toast('اول روی یک عکس بزن تا انتخاب شود.');return}const current=selectedJournalPhoto.getBoundingClientRect().width||180;selectedJournalPhoto.style.width=Math.max(70,Math.min(650,current+delta))+'px';selectedJournalPhoto.style.height='auto';saveJournalDraft()}
+$('#photoLarger').onclick=()=>resizeJournalPhoto(40);$('#photoSmaller').onclick=()=>resizeJournalPhoto(-40);
+
+init();
+translateInterface();
+
+// Full-interface language layer. User-written content and saved memories are never translated.
+const uiLexicon = {
+en:{
+"برنامه‌ی امروز":"Today’s plan","دستیار برنامه‌ریز روزن":"ROZAN planning assistant","کارهایت را تعریف کن تا یک پیش‌نویس زمان‌بندی‌شده بسازیم.":"Describe your tasks and get a scheduled draft.","ساخت پیش‌نویس برنامه":"Build a plan draft","نسخه فعلی از زمان‌بندی هوشمند محلی استفاده می‌کند؛ برای گفت‌وگوی آزاد در سطح ChatGPT باید سرویس هوش مصنوعی امن به سرور متصل شود.":"This version uses local scheduling heuristics. A secure server-side AI integration is required for ChatGPT-level conversation.","پیشرفت امروز":"Today’s progress","برنامه و کارها":"Tasks and timeline","زمان، اولویت و تیک انجام در یک فهرست":"Time, priority and completion in one list","ردیاب عادت‌ها":"Habit tracker","تایمر تمرکز":"Focus timer","امروز":"Today","خانه":"Home","تقویم":"Calendar","برنامه‌ریزی روزانه":"Daily planner","اهداف":"Goals","چشم‌انداز آینده":"Future vision","دفتر خاطرات":"Journal","تنظیمات":"Settings",
+"دفتر کوچک زندگی تو":"Your little life journal","امروز":"Today","سلام، به روزن خوش آمدی 🌷":"Welcome to ROZAN 🌷",
+"اینجا قرار نیست همه‌چیز بی‌نقص باشد؛ فقط کافی‌ست هر روز، کمی برای چیزهایی که دوستشان داری جا باز کنی.":"Life doesn't have to be perfect. Make a little room each day for what you love.",
+"کارهای امروز":"Today's tasks","هدف‌های فعال":"Active goals","خاطره‌ها":"Memories","مشاهده برنامه":"View planner","حال‌وهوای امروز":"Today's mood","یک کلمه یا یک شکلک":"A word or an emoji","هر حسی که داری، اینجا جاش هست.":"Every feeling belongs here.",
+"یادداشت کوتاه روز":"Daily note","چیزی که دوست داری امروز یادت بماند...":"Something you want to remember today...","ذخیره یادداشت":"Save note","تقویم کوچک":"Mini calendar","تقویم کامل":"Full calendar",
+"تقویم روزهای تو":"Your calendar","بین تقویم‌ها جابه‌جا شو؛ رویدادها و خاطراتت سر جای خودشان می‌مانند.":"Switch calendars; your events and memories stay in place.",
+"هجری شمسی":"Persian","هجری قمری":"Islamic","میلادی":"Gregorian","یادداشت‌های این روز":"Notes for this day","رفتن به برنامه روزانه":"Go to daily planner",
+"برنامه‌ی امروز":"Today's plan","فهرست کارها":"Task list","قدم‌های کوچک هم مهم‌اند":"Small steps matter","یک کار تازه بنویس...":"Add a task...","افزودن":"Add",
+"برنامه‌ی ساعتی":"Daily schedule","ریتم روز خودت":"Your daily rhythm","عنوان فعالیت":"Activity","یادداشت آزاد":"Free notes","فکرها، ایده‌ها و هرچه در ذهن داری...":"Thoughts, ideas, anything on your mind...",
+"ذخیره":"Save","قدردانی امروز":"Today's gratitude","امروز بابت چه چیزی سپاسگزاری؟":"What are you grateful for today?",
+"آرزوها، هدف‌ها و قدم‌ها":"Dreams, goals and steps","قرار نیست با کسی مسابقه بدهی. اینجا فقط مسیر خودت را ثبت می‌کنی.":"You're not racing anyone. This is your own path.",
+"دوست داری به چه چیزی برسی؟":"What would you like to achieve?","ثبت هدف":"Add goal",
+"تصویری از زندگی‌ای که دوست داری آرام‌آرام بسازی.":"A picture of the life you're slowly creating.",
+"نامه‌ای به خودِ آینده":"A letter to your future self","سلام به منِ آینده...":"Dear future me...",
+"تابلوی الهام":"Inspiration board","یک تصویر یا نشانی تصویر الهام‌بخش اضافه کن.":"Add an inspiring image or image link.","https://...":"https://...",
+"افزودن تصویر":"Add image","دفتر خاطرات":"Journal","بعضی روزها ارزش این را دارند که جایی برای همیشه بمانند.":"Some days deserve a place to stay forever.",
+"عنوان خاطره":"Memory title","امروز چه گذشت؟ چه چیزی دلت می‌خواهد به یاد بیاوری؟":"What happened today? What would you like to remember?",
+"ثبت در دفتر":"Save to journal","صفحه‌ی نقطه‌نقطه‌ای تو":"Your dotted journal page","استیکرهای پیشنهادی روزن":"ROZAN sticker picks",
+"برای اضافه‌کردن لمس کن":"Tap to add","اینجا بنویس، عکس بچسبان و صفحه‌ات را با استیکرها بساز...":"Write here, add photos and decorate your page with stickers...",
+"برای یک روز آرام، برگ و گل را امتحان کن 🌿":"For a peaceful day, try leaves and flowers 🌿",
+"تنظیمات روزن":"ROZAN settings","روزن را به سلیقه‌ی خودت نزدیک‌تر کن.":"Make ROZAN feel more like yours.",
+"زبان رابط کاربری":"Interface language","فارسی":"Persian","English":"English","العربية":"Arabic","Français":"French","Italiano":"Italian","Türkçe":"Turkish","中文":"Chinese","한국어":"Korean","日本語":"Japanese",
+"تقویم پیش‌فرض":"Default calendar","روش تقویم قمری":"Islamic calendar method","ام‌القری (محاسباتی)":"Umm al-Qura (calculated)","اسلامی (محاسباتی)":"Islamic (calculated)",
+"تاریخ قمری محاسباتی ممکن است با رؤیت محلی هلال یک روز اختلاف داشته باشد.":"Calculated Islamic dates may differ by one day from local moon sighting.",
+"نام نمایشی":"Display name","نامی که دوست داری":"Your preferred name","رنگ محیط":"Theme","کرم و زیتونی":"Cream & olive","صورتی ملایم":"Soft pink","سبز مریم‌گلی":"Sage green",
+"داده‌ها":"Data","دریافت نسخه پشتیبان":"Download backup","پاک‌کردن داده‌ها":"Clear data",
+"نسخه‌ی فعلی، نمونه‌ی اولیه‌ی فرانت‌اند است و داده‌ها را روی همین مرورگر ذخیره می‌کند. برای حساب کاربری، همگام‌سازی و امنیت چنددستگاهی باید بک‌اند و پایگاه داده متصل شوند.":"This is a front-end prototype and stores data in this browser. Accounts, syncing and multi-device security require a backend and database.",
+"حذف":"Delete","حذف تصویر":"Remove image","حذف خاطره":"Delete memory","ذخیره شد 🌷":"Saved 🌷",
+"هنوز کاری برای امروز ثبت نکرده‌ای 🌱":"No tasks added for today yet 🌱","فهرستت هنوز خالی است.":"Your list is still empty.",
+"هنوز فعالیتی زمان‌بندی نشده.":"No activities scheduled yet.","برای این روز هنوز برنامه‌ای ثبت نشده است.":"No plans saved for this day yet.",
+"هنوز هدفی ثبت نکرده‌ای. اولین آرزویت را اینجا بنویس ✨":"No goals yet. Write your first dream here ✨",
+"صفحه‌های دفترت منتظر اولین خاطره‌اند 🌷":"Your journal is waiting for its first memory 🌷",
+"اینجا جای تصویرهایی است که به تو انگیزه می‌دهند.":"A place for images that inspire you.",
+"تاریخ انتخاب‌شده: ":"Selected date: ","یادداشت‌های ":"Notes for ","به امروز برگشتیم":"Back to today",
+"خاطره‌ات در دفتر ماند 🌷":"Your memory is saved 🌷","یک جای آرام برای روزهای تو 🌿":"A quiet corner for your days 🌿",
+"«زندگی از همین روزهای کوچک ساخته می‌شود.»":"“Life is made of these little days.”",
+"یک جای آرام برای روزهای تو 🌿":"A quiet place for your days 🌿",
+"یک کلمه یا یک شکلک":"A word or an emoji","هر حسی که داری، اینجا جاش هست.":"Whatever you feel, it belongs here.",
+"تقویم کامل":"Full calendar","تاریخ انتخاب‌شده: ":"Selected date: ","یادداشت‌های این روز":"Notes for this day",
+"فهرستت هنوز خالی است.":"Your list is empty.","عنوان فعالیت":"Activity title","یادداشت آزاد":"Free writing",
+"قدردانی امروز":"Today's gratitude","امروز بابت چه چیزی سپاسگزاری؟":"What are you grateful for today?",
+"قرار نیست با کسی مسابقه بدهی. اینجا فقط مسیر خودت را ثبت می‌کنی.":"You don't have to compete with anyone. Track your own path here.",
+"تصویری از زندگی‌ای که دوست داری آرام‌آرام بسازی.":"A picture of the life you want to build, one step at a time.",
+"سلام به منِ آینده...":"Hello, future me...","یک تصویر یا نشانی تصویر الهام‌بخش اضافه کن.":"Add an inspiring image or image address.",
+"بعضی روزها ارزش این را دارند که جایی برای همیشه بمانند.":"Some days deserve a place in your memory forever.",
+"صفحه‌ی نقطه‌نقطه‌ای تو":"Your dotted journal page","برای اضافه‌کردن لمس کن":"Tap to add",
+"برای یک روز آرام، برگ و گل را امتحان کن 🌿":"For a calm day, try leaves and flowers 🌿",
+"روش تقویم قمری":"Islamic calendar method","نامی که دوست داری":"The name you prefer",
+"کرم و زیتونی":"Cream and olive","صورتی ملایم":"Soft pink","سبز مریم‌گلی":"Sage green",
+"حذف":"Delete","حذف تصویر":"Delete image","ثبت هدف":"Save goal","ثبت در دفتر":"Save to journal",
+"هنوز کاری برای امروز ثبت نکرده‌ای 🌱":"You haven't added any tasks for today 🌱",
+"برای این روز هنوز برنامه‌ای ثبت نشده است.":"No plans have been added for this day.",
+"هنوز فعالیتی زمان‌بندی نشده.":"No activities scheduled yet.",
+"هنوز هدفی ثبت نکرده‌ای. اولین آرزویت را اینجا بنویس ✨":"You haven't added a goal yet. Write your first dream here ✨",
+"صفحه‌های دفترت منتظر اولین خاطره‌اند 🌷":"Your journal pages are waiting for their first memory 🌷",
+"اینجا جای تصویرهایی است که به تو انگیزه می‌دهند.":"This is a place for images that inspire you.",
+"امروز":"Today","یک کار تازه بنویس...":"Write a new task...","عنوان خاطره":"Memory title",
+"چیزی که دوست داری امروز یادت بماند...":"Something you'd like to remember today...",
+"فکرها، ایده‌ها و هرچه در ذهن داری...":"Thoughts, ideas and anything on your mind...",
+"هر حسی که داری، اینجا جاش هست.":"Whatever you feel, there's room for it here."
+},
+fr:{
+"خانه":"Accueil","تقویم":"Calendrier","برنامه‌ریزی روزانه":"Planning du jour","اهداف":"Objectifs","چشم‌انداز آینده":"Vision future","دفتر خاطرات":"Journal","تنظیمات":"Paramètres",
+"دفتر کوچک زندگی تو":"Votre petit journal de vie","امروز":"Aujourd’hui","کارهای امروز":"Tâches du jour","هدف‌های فعال":"Objectifs actifs","خاطره‌ها":"Souvenirs",
+"مشاهده برنامه":"Voir le planning","حال‌وهوای امروز":"Humeur du jour","یادداشت کوتاه روز":"Petite note du jour","ذخیره یادداشت":"Enregistrer",
+"تقویم روزهای تو":"Votre calendrier","برنامه‌ی امروز":"Programme du jour","فهرست کارها":"Liste des tâches","افزودن":"Ajouter","ذخیره":"Enregistrer",
+"آرزوها، هدف‌ها و قدم‌ها":"Rêves, objectifs et étapes","ثبت هدف":"Ajouter un objectif","نامه‌ای به خودِ آینده":"Lettre à mon futur moi",
+"تابلوی الهام":"Tableau d’inspiration","افزودن تصویر":"Ajouter une image","عنوان خاطره":"Titre du souvenir","ثبت در دفتر":"Enregistrer",
+"استیکرهای پیشنهادی روزن":"Autocollants ROZAN","زبان رابط کاربری":"Langue de l’interface","تقویم پیش‌فرض":"Calendrier par défaut",
+"نام نمایشی":"Nom affiché","رنگ محیط":"Thème","داده‌ها":"Données","دریافت نسخه پشتیبان":"Télécharger une sauvegarde","پاک‌کردن داده‌ها":"Effacer les données"
+},
+it:{
+"خانه":"Home","تقویم":"Calendario","برنامه‌ریزی روزانه":"Piano giornaliero","اهداف":"Obiettivi","چشم‌انداز آینده":"Visione futura","دفتر خاطرات":"Diario","تنظیمات":"Impostazioni",
+"دفتر کوچک زندگی تو":"Il tuo piccolo diario di vita","امروز":"Oggi","کارهای امروز":"Attività di oggi","هدف‌های فعال":"Obiettivi attivi","خاطره‌ها":"Ricordi",
+"مشاهده برنامه":"Apri il piano","حال‌وهوای امروز":"Umore di oggi","یادداشت کوتاه روز":"Nota del giorno","ذخیره یادداشت":"Salva nota",
+"تقویم روزهای تو":"Il tuo calendario","برنامه‌ی امروز":"Piano di oggi","فهرست کارها":"Elenco attività","افزودن":"Aggiungi","ذخیره":"Salva",
+"آرزوها، هدف‌ها و قدم‌ها":"Sogni, obiettivi e passi","ثبت هدف":"Aggiungi obiettivo","نامه‌ای به خودِ آینده":"Una lettera al mio futuro",
+"تابلوی الهام":"Bacheca d’ispirazione","افزودن تصویر":"Aggiungi immagine","عنوان خاطره":"Titolo del ricordo","ثبت در دفتر":"Salva nel diario",
+"استیکرهای پیشنهادی روزن":"Adesivi suggeriti da ROZAN","زبان رابط کاربری":"Lingua dell’interfaccia","تقویم پیش‌فرض":"Calendario predefinito",
+"نام نمایشی":"Nome visualizzato","رنگ محیط":"Tema","داده‌ها":"Dati","دریافت نسخه پشتیبان":"Scarica backup","پاک‌کردن داده‌ها":"Cancella dati"
+},
+tr:{
+"خانه":"Ana sayfa","تقویم":"Takvim","برنامه‌ریزی روزانه":"Günlük plan","اهداف":"Hedefler","چشم‌انداز آینده":"Gelecek vizyonu","دفتر خاطرات":"Günlük","تنظیمات":"Ayarlar",
+"دفتر کوچک زندگی تو":"Küçük yaşam günlüğün","امروز":"Bugün","کارهای امروز":"Bugünün görevleri","هدف‌های فعال":"Etkin hedefler","خاطره‌ها":"Anılar",
+"مشاهده برنامه":"Planı gör","حال‌وهوای امروز":"Bugünkü ruh hâli","یادداشت کوتاه روز":"Günün kısa notu","ذخیره یادداشت":"Notu kaydet",
+"تقویم روزهای تو":"Takvimin","برنامه‌ی امروز":"Bugünün planı","فهرست کارها":"Görev listesi","افزودن":"Ekle","ذخیره":"Kaydet",
+"آرزوها، هدف‌ها و قدم‌ها":"Hayaller, hedefler ve adımlar","ثبت هدف":"Hedef ekle","نامه‌ای به خودِ آینده":"Gelecekteki kendine mektup",
+"تابلوی الهام":"İlham panosu","افزودن تصویر":"Görsel ekle","عنوان خاطره":"Anı başlığı","ثبت در دفتر":"Günlüğe kaydet",
+"استیکرهای پیشنهادی روزن":"ROZAN çıkartma önerileri","زبان رابط کاربری":"Arayüz dili","تقویم پیش‌فرض":"Varsayılan takvim",
+"نام نمایشی":"Görünen ad","رنگ محیط":"Tema","داده‌ها":"Veriler","دریافت نسخه پشتیبان":"Yedek indir","پاک‌کردن داده‌ها":"Verileri temizle"
+},
+ar:{
+"خانه":"الرئيسية","تقویم":"التقويم","برنامه‌ریزی روزانه":"المخطط اليومي","اهداف":"الأهداف","چشم‌انداز آینده":"رؤية المستقبل","دفتر خاطرات":"المذكرات","تنظیمات":"الإعدادات",
+"دفتر کوچک زندگی تو":"دفتر حياتك الصغير","امروز":"اليوم","کارهای امروز":"مهام اليوم","هدف‌های فعال":"الأهداف النشطة","خاطره‌ها":"الذكريات",
+"مشاهده برنامه":"عرض المخطط","حال‌وهوای امروز":"مزاج اليوم","یادداشت کوتاه روز":"ملاحظة اليوم","ذخیره یادداشت":"حفظ الملاحظة",
+"تقویم روزهای تو":"تقويمك","برنامه‌ی امروز":"خطة اليوم","فهرست کارها":"قائمة المهام","افزودن":"إضافة","ذخیره":"حفظ",
+"آرزوها، هدف‌ها و قدم‌ها":"الأحلام والأهداف والخطوات","ثبت هدف":"إضافة هدف","نامه‌ای به خودِ آینده":"رسالة إلى نفسي في المستقبل",
+"تابلوی الهام":"لوحة الإلهام","افزودن تصویر":"إضافة صورة","عنوان خاطره":"عنوان الذكرى","ثبت در دفتر":"حفظ في المذكرات",
+"استیکرهای پیشنهادی روزن":"ملصقات روزن المقترحة","زبان رابط کاربری":"لغة الواجهة","تقویم پیش‌فرض":"التقويم الافتراضي",
+"نام نمایشی":"الاسم المعروض","رنگ محیط":"المظهر","داده‌ها":"البيانات","دریافت نسخه پشتیبان":"تنزيل نسخة احتياطية","پاک‌کردن داده‌ها":"مسح البيانات"
+},
+zh:{
+"خانه":"首页","تقویم":"日历","برنامه‌ریزی روزانه":"每日计划","اهداف":"目标","چشم‌انداز آینده":"未来愿景","دفتر خاطرات":"日记","تنظیمات":"设置",
+"دفتر کوچک زندگی تو":"你的小小生活日记","امروز":"今天","کارهای امروز":"今日任务","هدف‌های فعال":"进行中的目标","خاطره‌ها":"回忆",
+"مشاهده برنامه":"查看计划","حال‌وهوای امروز":"今日心情","یادداشت کوتاه روز":"每日简记","ذخیره یادداشت":"保存笔记",
+"تقویم روزهای تو":"你的日历","برنامه‌ی امروز":"今日计划","فهرست کارها":"任务清单","افزودن":"添加","ذخیره":"保存",
+"آرزوها، هدف‌ها و قدم‌ها":"梦想、目标与行动","ثبت هدف":"添加目标","نامه‌ای به خودِ آینده":"写给未来的自己",
+"تابلوی الهام":"灵感板","افزودن تصویر":"添加图片","عنوان خاطره":"回忆标题","ثبت در دفتر":"保存到日记",
+"استیکرهای پیشنهادی روزن":"ROZAN 推荐贴纸","زبان رابط کاربری":"界面语言","تقویم پیش‌فرض":"默认日历",
+"نام نمایشی":"显示名称","رنگ محیط":"主题","داده‌ها":"数据","دریافت نسخه پشتیبان":"下载备份","پاک‌کردن داده‌ها":"清除数据"
+},
+ko:{
+"خانه":"홈","تقویم":"달력","برنامه‌ریزی روزانه":"일일 계획","اهداف":"목표","چشم‌انداز آینده":"미래 비전","دفتر خاطرات":"일기","تنظیمات":"설정",
+"دفتر کوچک زندگی تو":"나만의 작은 생활 일기","امروز":"오늘","کارهای امروز":"오늘의 할 일","هدف‌های فعال":"진행 중인 목표","خاطره‌ها":"추억",
+"مشاهده برنامه":"계획 보기","حال‌وهوای امروز":"오늘의 기분","یادداشت کوتاه روز":"오늘의 짧은 메모","ذخیره یادداشت":"메모 저장",
+"تقویم روزهای تو":"나의 달력","برنامه‌ی امروز":"오늘의 계획","فهرست کارها":"할 일 목록","افزودن":"추가","ذخیره":"저장",
+"آرزوها، هدف‌ها و قدم‌ها":"꿈, 목표와 한 걸음","ثبت هدف":"목표 추가","نامه‌ای به خودِ آینده":"미래의 나에게 쓰는 편지",
+"تابلوی الهام":"영감 보드","افزودن تصویر":"이미지 추가","عنوان خاطره":"추억 제목","ثبت در دفتر":"일기에 저장",
+"استیکرهای پیشنهادی روزن":"ROZAN 추천 스티커","زبان رابط کاربری":"인터페이스 언어","تقویم پیش‌فرض":"기본 달력",
+"نام نمایشی":"표시 이름","رنگ محیط":"테마","داده‌ها":"데이터","دریافت نسخه پشتیبان":"백업 다운로드","پاک‌کردن داده‌ها":"데이터 삭제"
+},
+ja:{
+"خانه":"ホーム","تقویم":"カレンダー","برنامه‌ریزی روزانه":"毎日の計画","اهداف":"目標","چشم‌انداز آینده":"未来のビジョン","دفتر خاطرات":"日記","تنظیمات":"設定",
+"دفتر کوچک زندگی تو":"あなたの小さなライフジャーナル","امروز":"今日","کارهای امروز":"今日のタスク","هدف‌های فعال":"進行中の目標","خاطره‌ها":"思い出",
+"مشاهده برنامه":"予定を見る","حال‌وهوای امروز":"今日の気分","یادداشت کوتاه روز":"今日のメモ","ذخیره یادداشت":"メモを保存",
+"تقویم روزهای تو":"あなたのカレンダー","برنامه‌ی امروز":"今日の予定","فهرست کارها":"タスクリスト","افزودن":"追加","ذخیره":"保存",
+"آرزوها، هدف‌ها و قدم‌ها":"夢・目標・ステップ","ثبت هدف":"目標を追加","نامه‌ای به خودِ آینده":"未来の自分への手紙",
+"تابلوی الهام":"インスピレーションボード","افزودن تصویر":"画像を追加","عنوان خاطره":"思い出のタイトル","ثبت در دفتر":"日記に保存",
+"استیکرهای پیشنهادی روزن":"ROZANおすすめステッカー","زبان رابط کاربری":"表示言語","تقویم پیش‌فرض":"既定のカレンダー",
+"نام نمایشی":"表示名","رنگ محیط":"テーマ","داده‌ها":"データ","دریافت نسخه پشتیبان":"バックアップをダウンロード","پاک‌کردن داده‌ها":"データを削除"
+}
+};
+
+function translateUiString(s, lang){
+  if(!s || lang==='fa') return s;
+  const dict=uiLexicon[lang]||uiLexicon.en;
+  const trimmed=s.trim();
+  if(dict[trimmed]) return s.replace(trimmed,dict[trimmed]);
+  return s;
+}
+function translateInterface(){
+  const lang=data.settings.language||'fa';
+  const rtl=['fa','ar'].includes(lang);
+  document.documentElement.lang=lang;
+  document.documentElement.dir=rtl?'rtl':'ltr';
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    if(n.parentElement?.closest('textarea,input,[contenteditable="true"],script,style,option[data-user-content]'))return;
+    if(n.__rozanOriginal===undefined)n.__rozanOriginal=n.nodeValue;
+    n.nodeValue=translateUiString(n.__rozanOriginal,lang);
+  });
+  document.querySelectorAll('[placeholder]').forEach(el=>{
+    if(el.id==='journalCanvas')return;
+    if(el.__rozanPlaceholder===undefined)el.__rozanPlaceholder=el.getAttribute('placeholder');
+    el.setAttribute('placeholder',translateUiString(el.__rozanPlaceholder,lang));
+  });
+  // Select options and their labels are part of the interface too.
+  document.querySelectorAll('select option').forEach(o=>{
+    if(o.__rozanOriginal===undefined)o.__rozanOriginal=o.textContent;
+    o.textContent=translateUiString(o.__rozanOriginal,lang);
+  });
+  // Keep navigation keys reliable after language changes.
+  const navNames={fa:['خانه','تقویم','برنامه‌ریزی روزانه','اهداف','چشم‌انداز آینده','دفتر خاطرات','عادت ماهیانه','تنظیمات'],
+    en:['Home','Calendar','Daily planner','Goals','Future vision','Journal','Period tracker','Settings'],
+    fr:['Accueil','Calendrier','Planning du jour','Objectifs','Vision future','Journal','Suivi des règles','Paramètres'],
+    it:['Home','Calendario','Piano giornaliero','Obiettivi','Visione futura','Diario','Ciclo mestruale','Impostazioni'],
+    tr:['Ana sayfa','Takvim','Günlük plan','Hedefler','Gelecek vizyonu','Günlük','Adet takibi','Ayarlar'],
+    ar:['الرئيسية','التقويم','المخطط اليومي','الأهداف','رؤية المستقبل','المذكرات','متابعة الدورة','الإعدادات'],
+    zh:['首页','日历','每日计划','目标','未来愿景','日记','月经周期','设置'],
+    ko:['홈','달력','일일 계획','목표','미래 비전','일기','생리 기록','설정'],
+    ja:['ホーム','カレンダー','毎日の計画','目標','未来のビジョン','日記','生理周期','設定']}[lang]||[];
+  $$('.nav button').forEach((b,i)=>{const span=b.querySelector('[data-i18n]');if(span&&navNames[i])span.textContent=navNames[i]});
+  const titles={fa:['خانه','تقویم','برنامه‌ریزی روزانه','اهداف','چشم‌انداز آینده','دفتر خاطرات','عادت ماهیانه','تنظیمات'],
+    en:['Home','Calendar','Daily planner','Goals','Future vision','Journal','Period tracker','Settings'],
+    fr:['Accueil','Calendrier','Planning du jour','Objectifs','Vision future','Journal','Suivi des règles','Paramètres'],
+    it:['Home','Calendario','Piano giornaliero','Obiettivi','Visione futura','Diario','Ciclo mestruale','Impostazioni'],
+    tr:['Ana sayfa','Takvim','Günlük plan','Hedefler','Gelecek vizyonu','Günlük','Adet takibi','Ayarlar'],
+    ar:['الرئيسية','التقويم','المخطط اليومي','الأهداف','رؤية المستقبل','المذكرات','متابعة الدورة','الإعدادات'],
+    zh:['首页','日历','每日计划','目标','未来愿景','日记','月经周期','设置'],
+    ko:['홈','달력','일일 계획','목표','미래 비전','일기','생리 기록','설정'],
+    ja:['ホーム','カレンダー','毎日の計画','目標','未来のビジョン','日記','生理周期','設定']}[lang]||[];
+  const active=$('.nav button.active');if(active){const idx=$$('.nav button').indexOf(active);$('#pageTitle').textContent=titles[idx]||active.innerText}
+  $('#language').value=lang;
+}
+const languageObserver=new MutationObserver(records=>{
+  const lang=data.settings.language||'fa';if(lang==='fa')return;
+  records.forEach(r=>r.addedNodes.forEach(n=>{
+    if(n.nodeType===Node.TEXT_NODE){if(n.__rozanOriginal===undefined)n.__rozanOriginal=n.nodeValue;n.nodeValue=translateUiString(n.__rozanOriginal,lang);}
+    else if(n.nodeType===Node.ELEMENT_NODE){
+      const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode())a.push(w.currentNode);
+      a.forEach(t=>{if(!t.parentElement?.closest('[contenteditable="true"],textarea,input')){if(t.__rozanOriginal===undefined)t.__rozanOriginal=t.nodeValue;t.nodeValue=translateUiString(t.__rozanOriginal,lang)}});
+    }
+  }));
+});
+languageObserver.observe(document.body,{childList:true,subtree:true});
+
+
+// Practical enhancements: progress overview, journal search, safe backup restore and draft recovery.
+function updateProgressOverview(){
+  const tasks=dayTasks();
+  const done=tasks.filter(t=>t.done).length;
+  const pct=tasks.length?Math.round(done/tasks.length*100):0;
+  const percent=$('#progressPercent'),fill=$('#progressFill'),caption=$('#progressCaption');
+  if(percent)percent.textContent=pct.toLocaleString(data.settings.language||'fa')+'٪';
+  if(fill)fill.style.width=pct+'%';
+  if(caption)caption.textContent=tasks.length?`${done.toLocaleString(data.settings.language||'fa')} از ${tasks.length.toLocaleString(data.settings.language||'fa')} کار انجام شده است.`:'با افزودن اولین کار، روند پیشرفت امروزت اینجا نمایش داده می‌شود.';
+}
+const renderHomeWithProgress=renderHome;
+renderHome=function(){renderHomeWithProgress();updateProgressOverview()};
+const renderJournalsWithSearch=renderJournals;
+renderJournals=function(){
+  renderJournalsWithSearch();
+  const q=($('#journalSearch')?.value||'').trim().toLocaleLowerCase();
+  if(!q)return;
+  $$('#journalList .entry').forEach(card=>{
+    card.hidden=!card.textContent.toLocaleLowerCase().includes(q);
+  });
+  const visible=$$('#journalList .entry').some(card=>!card.hidden);
+  let empty=$('#journalSearchEmpty');
+  if(!visible){if(!empty){empty=document.createElement('div');empty.id='journalSearchEmpty';empty.className='empty';$('#journalList').append(empty)}empty.textContent='خاطره‌ای با این عبارت پیدا نشد.'}
+  else empty?.remove();
+};
+$('#journalSearch')?.addEventListener('input',()=>renderJournals());
+
+// Draft recovery: unsaved journal text stays on this device until saved or cleared.
+const DRAFT_KEY='rozan-journal-draft-v1';
+try{
+  const draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
+  if(draft){if(!$('#journalTitle').value)$('#journalTitle').value=draft.title||'';if(!$('#journalCanvas').innerHTML)$('#journalCanvas').innerHTML=safeJournalMarkup(draft.content||'')}
+}catch(e){localStorage.removeItem(DRAFT_KEY)}
+let draftTimer;
+function saveJournalDraft(){clearTimeout(draftTimer);draftTimer=setTimeout(()=>{
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify({title:$('#journalTitle').value,content:safeJournalMarkup($('#journalCanvas').innerHTML)}))}catch(e){toast('فضای ذخیره‌سازی کافی نیست؛ از دفترت نسخه پشتیبان بگیر.')}
+},350)}
+$('#journalTitle').addEventListener('input',saveJournalDraft);
+$('#journalCanvas').addEventListener('input',saveJournalDraft);
+const saveJournalButton=$('#saveJournal');
+saveJournalButton.addEventListener('click',()=>{localStorage.removeItem(DRAFT_KEY)});
+
+// Import only a recognized ROZAN backup and ask before replacing current local data.
+$('#importDataBtn').onclick=()=>$('#importDataFile').click();
+$('#importDataFile').addEventListener('change',async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  try{
+    const imported=JSON.parse(await file.text());
+    const valid=imported&&typeof imported==='object'&&['tasks','schedules','notes','gratitude','moods','goals','journals','vision','settings','letters','periodTracker'].some(k=>Object.prototype.hasOwnProperty.call(imported,k));
+    if(!valid)throw new Error('invalid');
+    if(confirm('با بازیابی این فایل، اطلاعات فعلی روزن در این مرورگر جایگزین می‌شود. ادامه می‌دهی؟')){
+      const clean={tasks:imported.tasks||{},schedules:imported.schedules||{},notes:imported.notes||{},gratitude:imported.gratitude||{},moods:imported.moods||{},goals:Array.isArray(imported.goals)?imported.goals:[],journals:Array.isArray(imported.journals)?imported.journals:[],vision:Array.isArray(imported.vision)?imported.vision:[],settings:imported.settings||{},letters:imported.letters||{},periodTracker:imported.periodTracker||{lastStart:'',cycleLength:28,bleedLength:5,logs:{}}};
+      localStorage.setItem(KEY,JSON.stringify(clean));localStorage.removeItem(DRAFT_KEY);location.reload();
+    }
+  }catch(err){alert('این فایل نسخه پشتیبان معتبر روزن نیست یا قابل خواندن نیست.');}
+  e.target.value='';
+});
+// Timestamped backup filename.
+$('#exportData').onclick=()=>{
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='rozan-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+// Update overview after task toggles and first load.
+updateProgressOverview();
+
+
+// ROZAN period tracker: estimates only; personal cycle records stay in this browser.
+const periodI18n={
+fa:{kicker:'چرخه‌ی تو، با مهربانی و بدون قضاوت',title:'عادت ماهیانه 🌷',intro:'اینجا می‌توانی تاریخ‌ها و حال‌وهوای هر روزت را خصوصی ثبت کنی. پیش‌بینی‌ها تقریبی‌اند و بدن هر کسی ریتم خودش را دارد.',cycle_setup:'تنظیم چرخه',estimate:'محاسبه‌ی تقریبی',last_start:'اولین روز آخرین پریود',cycle_length:'فاصله‌ی معمول بین شروع دو پریود (روز)',bleed_length:'مدت معمول خون‌ریزی (روز)',calculate:'محاسبه و ذخیره',setup_note:'اگر چرخه‌ها هنوز منظم نیستند، اشکالی ندارد؛ این فقط یک تخمین است.',your_cycle:'نمای چرخه‌ی تو',cycle_day:'روز چرخه',next_period:'شروع احتمالی بعدی',days_left:'روزهای باقی‌مانده (تقریبی)',add_date_hint:'برای دیدن تخمین، تاریخ شروع آخرین پریودت را وارد کن.',daily_checkin:'ثبت حال امروز',checkin_desc:'هر موردی را که دوست داری انتخاب کن؛ لازم نیست همه‌چیز را ثبت کنی.',log_date:'تاریخ ثبت',turn_pages:'صفحه‌ها را ورق بزن',previous:'قبلی',next:'بعدی',selected_today:'انتخاب‌های این روز',nothing_selected:'هنوز چیزی انتخاب نشده.',optional_note:'یادداشت اختیاری',save_day:'ذخیره حال این روز',color_guide:'راهنمای رنگ خون 🌷',brown_title:'قهوه‌ای',brown_desc:'اغلب خون قدیمی‌تری است که آهسته‌تر خارج شده؛ به‌خصوص ابتدا یا انتهای پریود دیده می‌شود.',red_title:'قرمز روشن',red_desc:'معمولاً خون تازه‌تر است و در روزهای خون‌ریزی رایج است.',pink_title:'صورتی',pink_desc:'ممکن است خون با ترشحات واژن مخلوط شده باشد یا خون‌ریزی سبک باشد.',dark_title:'قرمز تیره',dark_desc:'می‌تواند در جریان خون‌ریزی معمول دیده شود؛ رنگ به‌تنهایی علت را مشخص نمی‌کند.',color_caution:'رنگ به‌تنهایی برای تشخیص مشکل کافی نیست؛ به درد، بو، شدت و تغییرات غیرمعمول هم توجه کن.',discharge_guide:'ترشحات واژنی چه معنایی دارند؟',clear_title:'شفاف و کش‌دار',clear_desc:'در بعضی روزهای چرخه طبیعی است و ممکن است نزدیک زمان تخمک‌گذاری بیشتر شود.',white_title:'سفید یا شیری',white_desc:'اگر بوی تند، خارش یا درد ندارد، اغلب طبیعی است.',yellow_title:'زرد یا سبز',yellow_desc:'به‌ویژه همراه با بو، خارش یا سوزش بهتر است با پزشک یا پرستار مطرح شود.',discharge_caution:'ترشحات طبیعی در طول چرخه تغییر می‌کنند. اگر تغییر تازه و آزاردهنده‌ای دیدی، از یک بزرگسال مورداعتماد و متخصص سلامت کمک بگیر.',history_title:'یادداشت‌های ثبت‌شده',private_note:'خصوصی روی همین دستگاه',history_empty:'هنوز روزی ثبت نشده است.',health_note:'این ابزار برای شناخت الگوی بدن و یادداشت‌برداری است، نه تشخیص پزشکی یا پیشگیری از بارداری. در سال‌های اول پس از شروع پریود، نامنظم بودن چرخه‌ها می‌تواند رایج باشد. اگر خون‌ریزی خیلی شدید، درد مختل‌کننده، سرگیجه یا نگرانی داری، با یک بزرگسال مورداعتماد و پزشک صحبت کن.',page_bleeding:'خون‌ریزی و رنگ',page_bleeding_desc:'اگر پریود هستی، شدت یا رنگ خون‌ریزی را انتخاب کن.',page_pain:'درد و گرفتگی',page_pain_desc:'اگر دوست داری شدت ناراحتی بدنت را ثبت کن.',page_discharge:'ترشحات',page_discharge_desc:'یکی از حالت‌هایی را که امروز مشاهده کردی انتخاب کن.',page_mood:'احساس و انرژی',page_mood_desc:'حال‌وهوای امروزت را انتخاب کن.',page_other:'نشانه‌های دیگر',page_other_desc:'هر مورد دیگری که برایت مهم است ثبت کن.',none:'هیچ‌کدام / ثبت نمی‌کنم',flow_light:'کم',flow_medium:'متوسط',flow_heavy:'زیاد',color_brown:'قهوه‌ای',color_bright:'قرمز روشن',color_pink:'صورتی',color_dark:'قرمز تیره',pain_none:'بدون درد',pain_mild:'ملایم',pain_medium:'متوسط',pain_strong:'زیاد',discharge_clear:'شفاف و کش‌دار',discharge_white:'سفید یا شیری',discharge_yellow:'زرد یا سبز',discharge_other:'متفاوت از معمول',mood_calm:'آرام',mood_tired:'خسته',mood_sensitive:'حساس',mood_ok:'معمولی',mood_low:'بی‌حوصله',energy_high:'انرژی خوب',energy_low:'انرژی کم',symptom_bloating:'نفخ',symptom_headache:'سردرد',symptom_tender:'حساسیت سینه',symptom_spotting:'لکه‌بینی',saved:'ثبت شد 🌷',delete:'حذف',no_logs:'هنوز روزی ثبت نشده است.',date_invalid:'تاریخ را بررسی کن؛ تاریخ آینده قابل ثبت نیست.',setup_saved:'تنظیمات چرخه ذخیره شد.',day:'روز',period_today:'امروز در بازه‌ی تخمینی پریود هستی.',until_next:'تا شروع احتمالی بعدی',late_estimate:'از تاریخ تخمینی گذشته؛ این به‌تنهایی به معنی مشکل نیست.',cycle_unknown:'برای تخمین، تاریخ شروع آخرین پریود را وارد کن.'},
+en:{kicker:'Your cycle, with kindness and no judgment',title:'Period tracker 🌷',intro:'Privately note dates and how you feel. Predictions are estimates; every body has its own rhythm.',cycle_setup:'Cycle settings',estimate:'Estimate only',last_start:'First day of your last period',cycle_length:'Usual days between period starts',bleed_length:'Usual bleeding length (days)',calculate:'Calculate & save',setup_note:'It is okay if your cycles are not regular yet; this is only an estimate.',your_cycle:'Your cycle overview',cycle_day:'Cycle day',next_period:'Estimated next start',days_left:'Days remaining (approx.)',add_date_hint:'Enter the first day of your last period to see an estimate.',daily_checkin:'Today’s check-in',checkin_desc:'Choose anything that feels useful; you do not need to record everything.',log_date:'Entry date',turn_pages:'Turn the pages',previous:'Previous',next:'Next',selected_today:'Today’s selections',nothing_selected:'Nothing selected yet.',optional_note:'Optional note',save_day:'Save today’s check-in',color_guide:'Period blood colour guide 🌷',brown_title:'Brown',brown_desc:'Often older blood that left the body more slowly; it can appear near the beginning or end of a period.',red_title:'Bright red',red_desc:'Usually fresher blood and common during bleeding days.',pink_title:'Pink',pink_desc:'Blood may be mixed with vaginal fluid, or the bleeding may be light.',dark_title:'Dark red',dark_desc:'Can occur during an ordinary period; colour alone cannot tell the cause.',color_caution:'Colour alone cannot diagnose a problem. Also notice pain, odour, flow and unusual changes.',discharge_guide:'What can vaginal discharge mean?',clear_title:'Clear and stretchy',clear_desc:'Can be normal on some cycle days and may increase near ovulation.',white_title:'White or milky',white_desc:'Often normal when there is no strong smell, itching or pain.',yellow_title:'Yellow or green',yellow_desc:'Especially with odour, itching or burning, ask a healthcare professional.',discharge_caution:'Normal discharge changes during the cycle. If a new change bothers you, talk with a trusted adult and a healthcare professional.',history_title:'Saved entries',private_note:'Private on this device',history_empty:'No days recorded yet.',health_note:'This tool is for learning your patterns and keeping notes, not medical diagnosis or pregnancy prevention. Cycles can be irregular in the first years after periods begin. If bleeding is very heavy, pain disrupts daily life, you feel dizzy, or you are worried, talk with a trusted adult and a healthcare professional.',page_bleeding:'Bleeding & colour',page_bleeding_desc:'If you are on your period, choose the flow or colour you notice.',page_pain:'Pain & cramps',page_pain_desc:'If you like, record how uncomfortable your body feels.',page_discharge:'Discharge',page_discharge_desc:'Choose what you noticed today.',page_mood:'Mood & energy',page_mood_desc:'Choose how you feel today.',page_other:'Other signs',page_other_desc:'Record anything else that matters to you.',none:'None / skip',flow_light:'Light',flow_medium:'Medium',flow_heavy:'Heavy',color_brown:'Brown',color_bright:'Bright red',color_pink:'Pink',color_dark:'Dark red',pain_none:'No pain',pain_mild:'Mild',pain_medium:'Moderate',pain_strong:'Strong',discharge_clear:'Clear and stretchy',discharge_white:'White or milky',discharge_yellow:'Yellow or green',discharge_other:'Different than usual',mood_calm:'Calm',mood_tired:'Tired',mood_sensitive:'Sensitive',mood_ok:'Okay',mood_low:'Low',energy_high:'Good energy',energy_low:'Low energy',symptom_bloating:'Bloating',symptom_headache:'Headache',symptom_tender:'Breast tenderness',symptom_spotting:'Spotting',saved:'Saved 🌷',delete:'Delete',no_logs:'No days recorded yet.',date_invalid:'Check the date; future dates cannot be recorded.',setup_saved:'Cycle settings saved.',day:'Day',period_today:'Today is within your estimated period window.',until_next:'Until the estimated next start',late_estimate:'The estimate date has passed; this alone does not mean something is wrong.',cycle_unknown:'Enter your last period start date for an estimate.'},
+fr:{kicker:'Ton cycle, avec douceur et sans jugement',title:'Suivi des règles 🌷',intro:'Note tes dates et ton ressenti en privé. Les prévisions sont approximatives : chaque corps a son rythme.',cycle_setup:'Réglages du cycle',estimate:'Estimation seulement',last_start:'Premier jour des dernières règles',cycle_length:'Jours habituels entre deux débuts de règles',bleed_length:'Durée habituelle des règles (jours)',calculate:'Calculer et enregistrer',setup_note:'Il est normal que les cycles ne soient pas encore réguliers ; ceci reste une estimation.',your_cycle:'Aperçu de ton cycle',cycle_day:'Jour du cycle',next_period:'Prochain début estimé',days_left:'Jours restants (approx.)',add_date_hint:'Saisis le premier jour de tes dernières règles pour voir une estimation.',daily_checkin:'Mon suivi du jour',checkin_desc:'Choisis ce qui te semble utile ; tu n’as pas besoin de tout noter.',log_date:'Date de la note',turn_pages:'Tourne les pages',previous:'Précédent',next:'Suivant',selected_today:'Choix du jour',nothing_selected:'Aucun choix pour le moment.',optional_note:'Note facultative',save_day:'Enregistrer cette journée',color_guide:'Guide des couleurs 🌷',brown_title:'Brun',brown_desc:'Souvent du sang plus ancien, évacué plus lentement ; possible au début ou à la fin des règles.',red_title:'Rouge vif',red_desc:'Généralement du sang plus récent, courant pendant les règles.',pink_title:'Rose',pink_desc:'Le sang peut être mélangé aux sécrétions vaginales ou le flux peut être léger.',dark_title:'Rouge foncé',dark_desc:'Peut apparaître pendant des règles habituelles ; la couleur seule ne donne pas la cause.',color_caution:'La couleur seule ne permet pas de poser un diagnostic. Observe aussi la douleur, l’odeur, le flux et les changements inhabituels.',discharge_guide:'Que signifient les pertes vaginales ?',clear_title:'Transparentes et étirables',clear_desc:'Peuvent être normales certains jours et augmenter près de l’ovulation.',white_title:'Blanches ou laiteuses',white_desc:'Souvent normales sans odeur forte, démangeaison ni douleur.',yellow_title:'Jaunes ou vertes',yellow_desc:'Surtout avec odeur, démangeaison ou brûlure : demande conseil à un professionnel de santé.',discharge_caution:'Les pertes normales changent au cours du cycle. Si un changement nouveau te gêne, parle-en à un adulte de confiance et à un professionnel de santé.',history_title:'Notes enregistrées',private_note:'Privé sur cet appareil',history_empty:'Aucun jour enregistré.',health_note:'Cet outil sert à suivre tes habitudes, pas à établir un diagnostic ni à prévenir une grossesse. Les cycles peuvent être irréguliers durant les premières années. En cas de saignements très abondants, de douleurs gênantes, de vertiges ou d’inquiétude, parle à un adulte de confiance et à un professionnel de santé.',page_bleeding:'Saignements et couleur',page_bleeding_desc:'Si tu as tes règles, choisis le flux ou la couleur observée.',page_pain:'Douleurs et crampes',page_pain_desc:'Tu peux noter l’intensité de l’inconfort.',page_discharge:'Pertes',page_discharge_desc:'Choisis ce que tu as remarqué aujourd’hui.',page_mood:'Humeur et énergie',page_mood_desc:'Choisis comment tu te sens aujourd’hui.',page_other:'Autres signes',page_other_desc:'Note tout autre élément important.',none:'Aucun / passer',flow_light:'Léger',flow_medium:'Moyen',flow_heavy:'Abondant',color_brown:'Brun',color_bright:'Rouge vif',color_pink:'Rose',color_dark:'Rouge foncé',pain_none:'Aucune douleur',pain_mild:'Légère',pain_medium:'Modérée',pain_strong:'Forte',discharge_clear:'Transparentes et étirables',discharge_white:'Blanches ou laiteuses',discharge_yellow:'Jaunes ou vertes',discharge_other:'Différentes de d’habitude',mood_calm:'Calme',mood_tired:'Fatiguée',mood_sensitive:'Sensible',mood_ok:'Ça va',mood_low:'Moral bas',energy_high:'Bonne énergie',energy_low:'Peu d’énergie',symptom_bloating:'Ballonnements',symptom_headache:'Mal de tête',symptom_tender:'Sensibilité des seins',symptom_spotting:'Petites pertes de sang',saved:'Enregistré 🌷',delete:'Supprimer',no_logs:'Aucun jour enregistré.',date_invalid:'Vérifie la date ; les dates futures ne peuvent pas être enregistrées.',setup_saved:'Réglages du cycle enregistrés.',day:'Jour',period_today:'Aujourd’hui se trouve dans la période estimée des règles.',until_next:'Avant le prochain début estimé',late_estimate:'La date estimée est passée ; cela ne signifie pas à lui seul un problème.',cycle_unknown:'Saisis la date de début des dernières règles.'},
+it:{kicker:'Il tuo ciclo, con gentilezza e senza giudizio',title:'Ciclo mestruale 🌷',intro:'Registra in privato le date e come ti senti. Le previsioni sono stime: ogni corpo ha il suo ritmo.',cycle_setup:'Impostazioni del ciclo',estimate:'Solo una stima',last_start:'Primo giorno dell’ultima mestruazione',cycle_length:'Giorni abituali tra l’inizio di due cicli',bleed_length:'Durata abituale del flusso (giorni)',calculate:'Calcola e salva',setup_note:'Se il ciclo non è ancora regolare, va bene: questa è solo una stima.',your_cycle:'Il tuo ciclo',cycle_day:'Giorno del ciclo',next_period:'Prossimo inizio stimato',days_left:'Giorni rimanenti (circa)',add_date_hint:'Inserisci il primo giorno dell’ultima mestruazione per una stima.',daily_checkin:'Come ti senti oggi',checkin_desc:'Scegli ciò che ti è utile; non devi registrare tutto.',log_date:'Data',turn_pages:'Sfoglia le pagine',previous:'Precedente',next:'Avanti',selected_today:'Scelte di oggi',nothing_selected:'Nessuna scelta per ora.',optional_note:'Nota facoltativa',save_day:'Salva la giornata',color_guide:'Guida ai colori 🌷',brown_title:'Marrone',brown_desc:'Spesso è sangue meno recente, uscito più lentamente; può comparire all’inizio o alla fine del ciclo.',red_title:'Rosso vivo',red_desc:'Di solito è sangue più fresco ed è comune nei giorni di flusso.',pink_title:'Rosa',pink_desc:'Il sangue può essere mescolato alle secrezioni vaginali oppure il flusso può essere leggero.',dark_title:'Rosso scuro',dark_desc:'Può comparire durante un ciclo normale; il colore da solo non indica la causa.',color_caution:'Il colore da solo non permette una diagnosi. Considera anche dolore, odore, intensità e cambiamenti insoliti.',discharge_guide:'Cosa significano le secrezioni vaginali?',clear_title:'Trasparenti ed elastiche',clear_desc:'Possono essere normali in alcuni giorni e aumentare vicino all’ovulazione.',white_title:'Bianche o lattiginose',white_desc:'Spesso normali se non ci sono odore forte, prurito o dolore.',yellow_title:'Gialle o verdi',yellow_desc:'Soprattutto con odore, prurito o bruciore, parlane con un professionista sanitario.',discharge_caution:'Le secrezioni normali cambiano durante il ciclo. Se noti un cambiamento nuovo e fastidioso, parlane con un adulto fidato e un professionista sanitario.',history_title:'Note salvate',private_note:'Private su questo dispositivo',history_empty:'Nessun giorno registrato.',health_note:'Questo strumento serve a conoscere i propri schemi, non a fare diagnosi o prevenire gravidanze. Nei primi anni le mestruazioni possono essere irregolari. Se il sanguinamento è molto abbondante, il dolore limita le attività, hai capogiri o sei preoccupata, parlane con un adulto fidato e un professionista sanitario.',page_bleeding:'Flusso e colore',page_bleeding_desc:'Se hai le mestruazioni, scegli il flusso o il colore osservato.',page_pain:'Dolore e crampi',page_pain_desc:'Se vuoi, registra il livello di fastidio.',page_discharge:'Secrezioni',page_discharge_desc:'Scegli ciò che hai notato oggi.',page_mood:'Umore ed energia',page_mood_desc:'Scegli come ti senti oggi.',page_other:'Altri segnali',page_other_desc:'Registra qualsiasi altro aspetto importante.',none:'Nessuno / salta',flow_light:'Leggero',flow_medium:'Medio',flow_heavy:'Abbondante',color_brown:'Marrone',color_bright:'Rosso vivo',color_pink:'Rosa',color_dark:'Rosso scuro',pain_none:'Nessun dolore',pain_mild:'Lieve',pain_medium:'Moderato',pain_strong:'Forte',discharge_clear:'Trasparenti ed elastiche',discharge_white:'Bianche o lattiginose',discharge_yellow:'Gialle o verdi',discharge_other:'Diverso dal solito',mood_calm:'Calma',mood_tired:'Stanca',mood_sensitive:'Sensibile',mood_ok:'Bene',mood_low:'Giù di tono',energy_high:'Buona energia',energy_low:'Poca energia',symptom_bloating:'Gonfiore',symptom_headache:'Mal di testa',symptom_tender:'Sensibilità al seno',symptom_spotting:'Perdite leggere',saved:'Salvato 🌷',delete:'Elimina',no_logs:'Nessun giorno registrato.',date_invalid:'Controlla la data; non è possibile registrare date future.',setup_saved:'Impostazioni del ciclo salvate.',day:'Giorno',period_today:'Oggi rientra nel periodo mestruale stimato.',until_next:'Al prossimo inizio stimato',late_estimate:'La data stimata è passata; questo da solo non indica un problema.',cycle_unknown:'Inserisci la data di inizio dell’ultima mestruazione.'},
+tr:{kicker:'Döngün, nazikçe ve yargılamadan',title:'Adet takibi 🌷',intro:'Tarihleri ve nasıl hissettiğini gizlice kaydet. Tahminler yaklaşık değerlerdir; her bedenin ritmi farklıdır.',cycle_setup:'Döngü ayarları',estimate:'Yalnızca tahmin',last_start:'Son adetinin ilk günü',cycle_length:'İki adet başlangıcı arasındaki olağan gün sayısı',bleed_length:'Olağan kanama süresi (gün)',calculate:'Hesapla ve kaydet',setup_note:'Döngülerin henüz düzenli değilse sorun değil; bu yalnızca tahmindir.',your_cycle:'Döngün',cycle_day:'Döngü günü',next_period:'Tahmini sonraki başlangıç',days_left:'Kalan gün (yaklaşık)',add_date_hint:'Tahmin görmek için son adetinin ilk gününü gir.',daily_checkin:'Bugünkü kayıt',checkin_desc:'İstediğin öğeleri seç; her şeyi kaydetmen gerekmez.',log_date:'Kayıt tarihi',turn_pages:'Sayfaları çevir',previous:'Önceki',next:'Sonraki',selected_today:'Bugünkü seçimler',nothing_selected:'Henüz seçim yok.',optional_note:'İsteğe bağlı not',save_day:'Bugünü kaydet',color_guide:'Kan rengi rehberi 🌷',brown_title:'Kahverengi',brown_desc:'Genellikle daha yavaş çıkan eski kandır; adetin başında veya sonunda görülebilir.',red_title:'Parlak kırmızı',red_desc:'Genellikle daha taze kandır ve kanama günlerinde yaygındır.',pink_title:'Pembe',pink_desc:'Kan vajinal akıntıyla karışmış olabilir veya kanama hafif olabilir.',dark_title:'Koyu kırmızı',dark_desc:'Normal adet sırasında görülebilir; renk tek başına nedeni göstermez.',color_caution:'Renk tek başına tanı koydurmaz. Ağrı, koku, miktar ve olağandışı değişiklikleri de dikkate al.',discharge_guide:'Vajinal akıntı ne anlama gelebilir?',clear_title:'Şeffaf ve uzayan',clear_desc:'Döngünün bazı günlerinde normal olabilir ve yumurtlama yakınında artabilir.',white_title:'Beyaz veya süt beyazı',white_desc:'Keskin koku, kaşıntı veya ağrı yoksa genellikle normaldir.',yellow_title:'Sarı veya yeşil',yellow_desc:'Özellikle koku, kaşıntı veya yanma varsa sağlık uzmanına danış.',discharge_caution:'Normal akıntı döngü boyunca değişebilir. Yeni ve rahatsız edici bir değişiklik olursa güvendiğin bir yetişkin ve sağlık uzmanıyla konuş.',history_title:'Kaydedilen notlar',private_note:'Bu cihazda gizli',history_empty:'Henüz gün kaydedilmedi.',health_note:'Bu araç bedeninin düzenini tanımak ve not tutmak içindir; tanı veya gebelikten korunma aracı değildir. İlk yıllarda döngüler düzensiz olabilir. Çok yoğun kanama, günlük yaşamı etkileyen ağrı, baş dönmesi veya endişen varsa güvendiğin bir yetişkin ve sağlık uzmanıyla konuş.',page_bleeding:'Kanama ve renk',page_bleeding_desc:'Adet dönemindeysen kanama miktarını veya rengini seç.',page_pain:'Ağrı ve kramplar',page_pain_desc:'İstersen rahatsızlık düzeyini kaydet.',page_discharge:'Akıntı',page_discharge_desc:'Bugün fark ettiğin durumu seç.',page_mood:'Duygu ve enerji',page_mood_desc:'Bugün nasıl hissettiğini seç.',page_other:'Diğer belirtiler',page_other_desc:'Önemli bulduğun diğer şeyleri kaydet.',none:'Yok / atla',flow_light:'Az',flow_medium:'Orta',flow_heavy:'Yoğun',color_brown:'Kahverengi',color_bright:'Parlak kırmızı',color_pink:'Pembe',color_dark:'Koyu kırmızı',pain_none:'Ağrı yok',pain_mild:'Hafif',pain_medium:'Orta',pain_strong:'Şiddetli',discharge_clear:'Şeffaf ve uzayan',discharge_white:'Beyaz veya süt beyazı',discharge_yellow:'Sarı veya yeşil',discharge_other:'Normalden farklı',mood_calm:'Sakin',mood_tired:'Yorgun',mood_sensitive:'Hassas',mood_ok:'Normal',mood_low:'Keyifsiz',energy_high:'İyi enerji',energy_low:'Düşük enerji',symptom_bloating:'Şişkinlik',symptom_headache:'Baş ağrısı',symptom_tender:'Göğüs hassasiyeti',symptom_spotting:'Lekelenme',saved:'Kaydedildi 🌷',delete:'Sil',no_logs:'Henüz gün kaydedilmedi.',date_invalid:'Tarihi kontrol et; gelecek tarihler kaydedilemez.',setup_saved:'Döngü ayarları kaydedildi.',day:'Gün',period_today:'Bugün tahmini adet aralığındasın.',until_next:'Tahmini sonraki başlangıca kadar',late_estimate:'Tahmin tarihi geçti; bu tek başına bir sorun olduğu anlamına gelmez.',cycle_unknown:'Tahmin için son adet başlangıç tarihini gir.'},
+ar:{kicker:'دورتكِ بلطف ومن دون أحكام',title:'متابعة الدورة الشهرية 🌷',intro:'سجّلي التواريخ وكيف تشعرين بسرية. التوقعات تقريبية ولكل جسم إيقاعه الخاص.',cycle_setup:'إعدادات الدورة',estimate:'تقدير فقط',last_start:'أول يوم من آخر دورة',cycle_length:'عدد الأيام المعتاد بين بدايتي دورتين',bleed_length:'مدة النزيف المعتادة (أيام)',calculate:'احسبي واحفظي',setup_note:'لا بأس إن لم تكن الدورة منتظمة بعد؛ هذا مجرد تقدير.',your_cycle:'ملخص دورتك',cycle_day:'يوم الدورة',next_period:'موعد البداية المتوقع',days_left:'الأيام المتبقية (تقريباً)',add_date_hint:'أدخلي أول يوم من آخر دورة لعرض التقدير.',daily_checkin:'تسجيل اليوم',checkin_desc:'اختاري ما يفيدك؛ ليس عليك تسجيل كل شيء.',log_date:'تاريخ التسجيل',turn_pages:'قلّبي الصفحات',previous:'السابق',next:'التالي',selected_today:'اختيارات اليوم',nothing_selected:'لم يتم اختيار شيء بعد.',optional_note:'ملاحظة اختيارية',save_day:'احفظي تسجيل اليوم',color_guide:'دليل ألوان دم الدورة 🌷',brown_title:'بني',brown_desc:'غالباً دم أقدم خرج ببطء؛ وقد يظهر في بداية الدورة أو نهايتها.',red_title:'أحمر فاتح',red_desc:'غالباً دم أحدث وشائع في أيام النزيف.',pink_title:'وردي',pink_desc:'قد يكون الدم مختلطاً بإفرازات المهبل أو يكون النزيف خفيفاً.',dark_title:'أحمر داكن',dark_desc:'قد يظهر خلال دورة عادية؛ اللون وحده لا يحدد السبب.',color_caution:'اللون وحده لا يكفي للتشخيص. انتبهي أيضاً للألم والرائحة وشدة النزيف والتغيرات غير المعتادة.',discharge_guide:'ماذا تعني الإفرازات المهبلية؟',clear_title:'شفافة ومطاطية',clear_desc:'قد تكون طبيعية في بعض أيام الدورة وقد تزداد قرب الإباضة.',white_title:'بيضاء أو حليبية',white_desc:'غالباً طبيعية إذا لم توجد رائحة قوية أو حكة أو ألم.',yellow_title:'صفراء أو خضراء',yellow_desc:'خصوصاً مع رائحة أو حكة أو حرقة؛ استشيري مختصاً صحياً.',discharge_caution:'تتغير الإفرازات الطبيعية خلال الدورة. إذا لاحظتِ تغيراً جديداً ومزعجاً فتحدثي مع شخص بالغ تثقين به ومختص صحي.',history_title:'السجلات المحفوظة',private_note:'خاصة على هذا الجهاز',history_empty:'لم يتم تسجيل أيام بعد.',health_note:'هذه الأداة لفهم نمط الجسم وتدوين الملاحظات، وليست للتشخيص أو لمنع الحمل. قد تكون الدورات غير منتظمة في السنوات الأولى. إذا كان النزيف شديداً جداً أو الألم يعطل يومك أو شعرتِ بدوار أو قلق، فتحدثي مع شخص بالغ تثقين به وطبيب.',page_bleeding:'النزيف واللون',page_bleeding_desc:'إذا كنتِ في فترة الدورة، اختاري كمية النزيف أو لونه.',page_pain:'الألم والتقلصات',page_pain_desc:'يمكنك تسجيل مستوى الانزعاج إن رغبتِ.',page_discharge:'الإفرازات',page_discharge_desc:'اختاري ما لاحظتِه اليوم.',page_mood:'المزاج والطاقة',page_mood_desc:'اختاري كيف تشعرين اليوم.',page_other:'علامات أخرى',page_other_desc:'سجّلي أي شيء آخر يهمك.',none:'لا شيء / تخطي',flow_light:'خفيف',flow_medium:'متوسط',flow_heavy:'غزير',color_brown:'بني',color_bright:'أحمر فاتح',color_pink:'وردي',color_dark:'أحمر داكن',pain_none:'لا ألم',pain_mild:'خفيف',pain_medium:'متوسط',pain_strong:'شديد',discharge_clear:'شفافة ومطاطية',discharge_white:'بيضاء أو حليبية',discharge_yellow:'صفراء أو خضراء',discharge_other:'مختلفة عن المعتاد',mood_calm:'هادئة',mood_tired:'متعبة',mood_sensitive:'حساسة',mood_ok:'عادية',mood_low:'مزاج منخفض',energy_high:'طاقة جيدة',energy_low:'طاقة منخفضة',symptom_bloating:'انتفاخ',symptom_headache:'صداع',symptom_tender:'حساسية الثدي',symptom_spotting:'تبقيع',saved:'تم الحفظ 🌷',delete:'حذف',no_logs:'لم يتم تسجيل أيام بعد.',date_invalid:'تحققي من التاريخ؛ لا يمكن تسجيل تواريخ مستقبلية.',setup_saved:'تم حفظ إعدادات الدورة.',day:'يوم',period_today:'اليوم ضمن فترة الدورة المتوقعة.',until_next:'حتى البداية المتوقعة التالية',late_estimate:'مرّ التاريخ المتوقع؛ وهذا وحده لا يعني وجود مشكلة.',cycle_unknown:'أدخلي تاريخ بداية آخر دورة للتقدير.'},
+zh:{kicker:'温柔记录你的周期，不评判自己',title:'月经周期记录 🌷',intro:'私密记录日期和每日感受。预测仅供估算，每个人的身体节奏都不同。',cycle_setup:'周期设置',estimate:'仅为估算',last_start:'上次月经第一天',cycle_length:'两次月经开始之间的通常天数',bleed_length:'通常经期长度（天）',calculate:'计算并保存',setup_note:'周期尚未规律也没关系；这只是估算。',your_cycle:'你的周期概览',cycle_day:'周期第几天',next_period:'预计下次开始',days_left:'剩余天数（约）',add_date_hint:'输入上次月经第一天以查看估算。',daily_checkin:'今日记录',checkin_desc:'选择对你有帮助的项目，不必记录所有内容。',log_date:'记录日期',turn_pages:'翻阅页面',previous:'上一页',next:'下一页',selected_today:'今日选择',nothing_selected:'尚未选择。',optional_note:'可选备注',save_day:'保存今日记录',color_guide:'经血颜色指南 🌷',brown_title:'棕色',brown_desc:'通常是排出较慢的较旧血液，可能出现在经期开始或结束时。',red_title:'鲜红色',red_desc:'通常是较新的血液，在经期出血日很常见。',pink_title:'粉色',pink_desc:'可能是血液与阴道分泌物混合，或出血量较少。',dark_title:'深红色',dark_desc:'普通经期中也可能出现；仅凭颜色无法判断原因。',color_caution:'颜色本身不能用于诊断，也要留意疼痛、气味、出血量和异常变化。',discharge_guide:'阴道分泌物可能意味着什么？',clear_title:'透明且有弹性',clear_desc:'在周期中的某些日子可能是正常的，排卵期附近可能增多。',white_title:'白色或乳白色',white_desc:'没有强烈气味、瘙痒或疼痛时通常属于正常情况。',yellow_title:'黄色或绿色',yellow_desc:'尤其伴有气味、瘙痒或灼热感时，请咨询医护人员。',discharge_caution:'正常分泌物会随周期变化。如果出现新的不适变化，请告诉信任的成年人和医护人员。',history_title:'已保存记录',private_note:'仅保存在此设备',history_empty:'尚未记录任何日期。',health_note:'此工具用于了解身体规律和记录，不用于医疗诊断或避孕。月经初期几年周期可能不规律。如果出血非常多、疼痛影响日常生活、头晕或感到担忧，请与信任的成年人和医护人员沟通。',page_bleeding:'出血与颜色',page_bleeding_desc:'如果正在经期，选择你观察到的出血量或颜色。',page_pain:'疼痛与痉挛',page_pain_desc:'如果愿意，可以记录身体不适程度。',page_discharge:'分泌物',page_discharge_desc:'选择今天观察到的情况。',page_mood:'情绪与精力',page_mood_desc:'选择你今天的感受。',page_other:'其他表现',page_other_desc:'记录其他对你重要的情况。',none:'没有 / 跳过',flow_light:'少量',flow_medium:'中等',flow_heavy:'较多',color_brown:'棕色',color_bright:'鲜红色',color_pink:'粉色',color_dark:'深红色',pain_none:'无疼痛',pain_mild:'轻微',pain_medium:'中等',pain_strong:'明显',discharge_clear:'透明且有弹性',discharge_white:'白色或乳白色',discharge_yellow:'黄色或绿色',discharge_other:'与平时不同',mood_calm:'平静',mood_tired:'疲惫',mood_sensitive:'敏感',mood_ok:'还好',mood_low:'情绪低落',energy_high:'精力不错',energy_low:'精力较低',symptom_bloating:'腹胀',symptom_headache:'头痛',symptom_tender:'乳房敏感',symptom_spotting:'点滴出血',saved:'已保存 🌷',delete:'删除',no_logs:'尚未记录任何日期。',date_invalid:'请检查日期；不能记录未来日期。',setup_saved:'周期设置已保存。',day:'天',period_today:'今天处于预计经期范围内。',until_next:'距离预计下次开始',late_estimate:'预计日期已过；这本身并不表示有问题。',cycle_unknown:'请输入上次月经开始日期以进行估算。'},
+ko:{kicker:'다정하고 판단 없이 기록하는 나의 주기',title:'생리 주기 기록 🌷',intro:'날짜와 몸 상태를 비공개로 기록해 보세요. 예측은 추정치이며 몸마다 리듬이 달라요.',cycle_setup:'주기 설정',estimate:'추정치',last_start:'마지막 생리 첫날',cycle_length:'생리 시작 사이의 일반적인 일수',bleed_length:'일반적인 출혈 기간(일)',calculate:'계산 및 저장',setup_note:'주기가 아직 규칙적이지 않아도 괜찮아요. 이 값은 추정치예요.',your_cycle:'나의 주기',cycle_day:'주기 일차',next_period:'다음 시작 예상일',days_left:'남은 날짜(대략)',add_date_hint:'예상치를 보려면 마지막 생리 첫날을 입력하세요.',daily_checkin:'오늘의 기록',checkin_desc:'필요한 항목만 선택하세요. 모두 기록할 필요는 없어요.',log_date:'기록 날짜',turn_pages:'페이지 넘기기',previous:'이전',next:'다음',selected_today:'오늘 선택한 항목',nothing_selected:'아직 선택한 항목이 없어요.',optional_note:'선택 메모',save_day:'오늘 기록 저장',color_guide:'생리혈 색 안내 🌷',brown_title:'갈색',brown_desc:'대개 천천히 배출된 오래된 혈액으로, 생리 시작이나 끝 무렵에 보일 수 있어요.',red_title:'선명한 빨간색',red_desc:'대개 더 신선한 혈액이며 출혈일에 흔해요.',pink_title:'분홍색',pink_desc:'혈액이 질 분비물과 섞였거나 출혈량이 적을 수 있어요.',dark_title:'짙은 빨간색',dark_desc:'일반적인 생리 중에도 나타날 수 있어요. 색만으로 원인을 알 수는 없어요.',color_caution:'색만으로 진단할 수 없어요. 통증, 냄새, 양과 평소와 다른 변화도 살펴보세요.',discharge_guide:'질 분비물은 무엇을 의미할까요?',clear_title:'투명하고 늘어나는',clear_desc:'주기의 일부 날에는 정상일 수 있고 배란 무렵 늘어날 수 있어요.',white_title:'흰색 또는 우윳빛',white_desc:'강한 냄새, 가려움, 통증이 없다면 대체로 정상이에요.',yellow_title:'노란색 또는 초록색',yellow_desc:'특히 냄새, 가려움, 따가움이 함께 있으면 의료 전문가에게 문의하세요.',discharge_caution:'정상 분비물은 주기에 따라 달라져요. 새롭고 불편한 변화가 있다면 믿을 수 있는 어른과 의료 전문가에게 이야기하세요.',history_title:'저장된 기록',private_note:'이 기기에만 비공개 저장',history_empty:'아직 기록된 날이 없어요.',health_note:'이 도구는 몸의 패턴을 알아보고 기록하기 위한 것이며 진단이나 피임을 위한 것이 아니에요. 생리를 시작한 초기 몇 년은 주기가 불규칙할 수 있어요. 출혈이 매우 많거나 일상생활을 방해하는 통증, 어지러움 또는 걱정이 있다면 믿을 수 있는 어른과 의료 전문가에게 이야기하세요.',page_bleeding:'출혈과 색',page_bleeding_desc:'생리 중이라면 관찰한 출혈량이나 색을 선택하세요.',page_pain:'통증과 경련',page_pain_desc:'원한다면 불편함의 정도를 기록하세요.',page_discharge:'분비물',page_discharge_desc:'오늘 관찰한 상태를 선택하세요.',page_mood:'기분과 에너지',page_mood_desc:'오늘의 기분을 선택하세요.',page_other:'다른 증상',page_other_desc:'중요하다고 느끼는 다른 점을 기록하세요.',none:'없음 / 건너뛰기',flow_light:'적음',flow_medium:'보통',flow_heavy:'많음',color_brown:'갈색',color_bright:'선명한 빨간색',color_pink:'분홍색',color_dark:'짙은 빨간색',pain_none:'통증 없음',pain_mild:'약함',pain_medium:'보통',pain_strong:'심함',discharge_clear:'투명하고 늘어나는',discharge_white:'흰색 또는 우윳빛',discharge_yellow:'노란색 또는 초록색',discharge_other:'평소와 다름',mood_calm:'차분함',mood_tired:'피곤함',mood_sensitive:'예민함',mood_ok:'보통',mood_low:'기운이 없음',energy_high:'에너지 좋음',energy_low:'에너지 낮음',symptom_bloating:'복부 팽만',symptom_headache:'두통',symptom_tender:'가슴 민감함',symptom_spotting:'소량 출혈',saved:'저장됨 🌷',delete:'삭제',no_logs:'아직 기록된 날이 없어요.',date_invalid:'날짜를 확인하세요. 미래 날짜는 기록할 수 없어요.',setup_saved:'주기 설정이 저장되었어요.',day:'일차',period_today:'오늘은 예상 생리 기간에 해당해요.',until_next:'다음 예상 시작일까지',late_estimate:'예상 날짜가 지났어요. 이것만으로 문제가 있다는 뜻은 아니에요.',cycle_unknown:'예상을 위해 마지막 생리 시작일을 입력하세요.'},
+ja:{kicker:'やさしく、自分を責めずに周期を記録',title:'生理周期トラッカー 🌷',intro:'日付やその日の体調を非公開で記録できます。予測は目安で、体のリズムは人それぞれです。',cycle_setup:'周期の設定',estimate:'あくまで目安',last_start:'前回の生理が始まった日',cycle_length:'生理開始日の通常の間隔（日）',bleed_length:'通常の出血期間（日）',calculate:'計算して保存',setup_note:'周期がまだ不規則でも大丈夫。これはあくまで目安です。',your_cycle:'あなたの周期',cycle_day:'周期の日数',next_period:'次回の予測開始日',days_left:'残り日数（目安）',add_date_hint:'予測を見るには前回の生理開始日を入力してください。',daily_checkin:'今日の記録',checkin_desc:'必要な項目だけ選んでください。すべて記録する必要はありません。',log_date:'記録日',turn_pages:'ページをめくる',previous:'前へ',next:'次へ',selected_today:'今日の選択',nothing_selected:'まだ選択されていません。',optional_note:'メモ（任意）',save_day:'今日の記録を保存',color_guide:'経血の色ガイド 🌷',brown_title:'茶色',brown_desc:'ゆっくり排出された古い血液であることが多く、生理の初めや終わりに見られます。',red_title:'鮮やかな赤',red_desc:'比較的新しい血液で、出血中によく見られます。',pink_title:'ピンク',pink_desc:'血液が膣分泌物と混ざっているか、出血量が少ない場合があります。',dark_title:'濃い赤',dark_desc:'通常の生理中にも見られます。色だけでは原因は分かりません。',color_caution:'色だけで診断はできません。痛み、におい、量、いつもと違う変化にも注意してください。',discharge_guide:'おりものは何を意味する？',clear_title:'透明で伸びる',clear_desc:'周期の一部の日には正常で、排卵の頃に増えることがあります。',white_title:'白色または乳白色',white_desc:'強いにおい、かゆみ、痛みがなければ、多くの場合正常です。',yellow_title:'黄色または緑色',yellow_desc:'特ににおい、かゆみ、ヒリヒリ感がある場合は医療専門家に相談してください。',discharge_caution:'正常なおりものは周期によって変化します。新しく気になる変化があれば、信頼できる大人や医療専門家に相談してください。',history_title:'保存した記録',private_note:'この端末だけに保存',history_empty:'まだ記録はありません。',health_note:'このツールは体の傾向を知り記録するためのもので、診断や避妊のためのものではありません。生理が始まって数年間は周期が不規則なことがあります。出血が非常に多い、日常生活に支障が出る痛み、めまい、心配がある場合は、信頼できる大人や医療専門家に相談してください。',page_bleeding:'出血と色',page_bleeding_desc:'生理中なら、気づいた出血量や色を選んでください。',page_pain:'痛みとけいれん',page_pain_desc:'よければ体の不快感の程度を記録してください。',page_discharge:'おりもの',page_discharge_desc:'今日気づいた状態を選んでください。',page_mood:'気分とエネルギー',page_mood_desc:'今日の気分を選んでください。',page_other:'その他のサイン',page_other_desc:'ほかに大切だと思うことを記録してください。',none:'なし / スキップ',flow_light:'少量',flow_medium:'普通',flow_heavy:'多い',color_brown:'茶色',color_bright:'鮮やかな赤',color_pink:'ピンク',color_dark:'濃い赤',pain_none:'痛みなし',pain_mild:'軽い',pain_medium:'中程度',pain_strong:'強い',discharge_clear:'透明で伸びる',discharge_white:'白色または乳白色',discharge_yellow:'黄色または緑色',discharge_other:'いつもと違う',mood_calm:'落ち着いている',mood_tired:'疲れている',mood_sensitive:'敏感',mood_ok:'普通',mood_low:'気分が沈む',energy_high:'元気',energy_low:'元気が少ない',symptom_bloating:'お腹の張り',symptom_headache:'頭痛',symptom_tender:'胸の張り',symptom_spotting:'少量の出血',saved:'保存しました 🌷',delete:'削除',no_logs:'まだ記録はありません。',date_invalid:'日付を確認してください。未来の日付は記録できません。',setup_saved:'周期の設定を保存しました。',day:'日目',period_today:'今日は予測された生理期間内です。',until_next:'次の予測開始日まで',late_estimate:'予測日を過ぎていますが、それだけで問題があるとは限りません。',cycle_unknown:'予測するには前回の生理開始日を入力してください。'}
+};
+function pT(k){const lang=data.settings.language||'fa';return periodI18n[lang]?.[k]||periodI18n.en[k]||k}
+const periodPages=[
+ {id:'bleeding',icon:'🩸',title:'page_bleeding',desc:'page_bleeding_desc',choices:['flow_light','flow_medium','flow_heavy','color_brown','color_bright','color_pink','color_dark']},
+ {id:'pain',icon:'🌙',title:'page_pain',desc:'page_pain_desc',choices:['pain_none','pain_mild','pain_medium','pain_strong']},
+ {id:'discharge',icon:'🫧',title:'page_discharge',desc:'page_discharge_desc',choices:['discharge_clear','discharge_white','discharge_yellow','discharge_other']},
+ {id:'mood',icon:'🌷',title:'page_mood',desc:'page_mood_desc',choices:['mood_calm','mood_tired','mood_sensitive','mood_ok','mood_low','energy_high','energy_low']},
+ {id:'other',icon:'✨',title:'page_other',desc:'page_other_desc',choices:['symptom_bloating','symptom_headache','symptom_tender','symptom_spotting']}
+];
+let periodPageIndex=0,periodDraft={};
+data.periodTracker=data.periodTracker||{lastStart:'',cycleLength:28,bleedLength:5,logs:{}};
+function localDateISO(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function safeDateDiff(a,b){return Math.floor((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)}
+function renderPeriodPage(){
+ const page=periodPages[periodPageIndex];$('#periodPageCount').textContent=(periodPageIndex+1).toLocaleString(data.settings.language||'fa')+' / '+periodPages.length.toLocaleString(data.settings.language||'fa');
+ $('#periodPageIcon').textContent=page.icon;$('#periodPageTitle').textContent=pT(page.title);$('#periodPageDesc').textContent=pT(page.desc);
+ $('#periodChoices').innerHTML=page.choices.map(k=>`<button type="button" class="period-choice ${periodDraft[k]?'selected':''}" data-period-choice="${k}">${esc(pT(k))}</button>`).join('');
+ $$('[data-period-choice]').forEach(b=>b.onclick=()=>{const k=b.dataset.periodChoice;periodDraft[k]=!periodDraft[k];if(!periodDraft[k])delete periodDraft[k];renderPeriodPage();renderPeriodSelected()});
+ $('#periodPrevPage').disabled=periodPageIndex===0;$('#periodNextPage').disabled=periodPageIndex===periodPages.length-1;
+}
+function renderPeriodSelected(){
+ const keys=Object.keys(periodDraft).filter(k=>periodDraft[k]);$('#periodSelected').innerHTML=keys.length?keys.map(k=>`<span class="period-chip">${esc(pT(k))}</span>`).join(''):`<span class="muted">${esc(pT('nothing_selected'))}</span>`;
+}
+function renderPeriodCalc(){
+ const t=data.periodTracker,dayEl=$('#periodCycleDay'),nextEl=$('#periodNextDate'),leftEl=$('#periodDaysLeft'),status=$('#periodStatus');
+ if(!t.lastStart){dayEl.textContent=nextEl.textContent=leftEl.textContent='—';status.textContent=pT('cycle_unknown');return}
+ const todayISO=localDateISO(new Date()),diff=safeDateDiff(t.lastStart,todayISO),len=Math.max(15,Math.min(45,Number(t.cycleLength)||28)),bleed=Math.max(1,Math.min(10,Number(t.bleedLength)||5));
+ if(diff<0){dayEl.textContent=nextEl.textContent=leftEl.textContent='—';status.textContent=pT('date_invalid');return}
+ const cycleDay=(diff%len)+1,cycles=Math.floor(diff/len),next=new Date(t.lastStart+'T12:00:00');next.setDate(next.getDate()+(cycles+1)*len);
+ const daysLeft=Math.ceil((next-new Date(todayISO+'T12:00:00'))/86400000);
+ dayEl.textContent=cycleDay.toLocaleString(data.settings.language||'fa');nextEl.textContent=fmt(next,'gregory',{day:'numeric',month:'short'});leftEl.textContent=daysLeft.toLocaleString(data.settings.language||'fa');
+ status.textContent=(cycleDay<=bleed?pT('period_today')+' ':'')+(daysLeft===0?pT('next_period'):pT('until_next'));
+}
+function renderPeriodHistory(){
+ const entries=Object.entries(data.periodTracker.logs||{}).sort((a,b)=>b[0].localeCompare(a[0]));
+ $('#periodHistory').innerHTML=entries.length?entries.map(([date,log])=>`<div class="period-history-item"><div class="card-head"><strong>${fmt(parseKey(date),'gregory',{day:'numeric',month:'long',year:'numeric'})}</strong><button class="smallbtn" data-period-delete="${esc(date)}">${esc(pT('delete'))}</button></div><p>${(log.items||[]).map(k=>esc(pT(k))).join(' · ')||'—'}${log.note?'<br>'+esc(log.note):''}</p></div>`).join(''):`<div class="empty">${esc(pT('no_logs'))}</div>`;
+ $$('[data-period-delete]').forEach(b=>b.onclick=()=>{delete data.periodTracker.logs[b.dataset.periodDelete];save();renderPeriodHistory();toast(pT('saved'))});
+}
+function renderPeriod(){
+ const t=data.periodTracker;$('#periodLastStart').value=t.lastStart||'';$('#periodCycleLength').value=t.cycleLength||28;$('#periodBleedLength').value=t.bleedLength||5;
+ $('#periodLogDate').value=localDateISO(new Date());periodDraft={};periodPageIndex=0;renderPeriodPage();renderPeriodSelected();renderPeriodCalc();renderPeriodHistory();
+}
+$('#savePeriodSetup').onclick=()=>{
+ const start=$('#periodLastStart').value,cycle=Number($('#periodCycleLength').value),bleed=Number($('#periodBleedLength').value);
+ if(!start||start>localDateISO(new Date())||!Number.isInteger(cycle)||cycle<15||cycle>45||!Number.isInteger(bleed)||bleed<1||bleed>10){toast(pT('date_invalid'));return}
+ data.periodTracker.lastStart=start;data.periodTracker.cycleLength=cycle;data.periodTracker.bleedLength=bleed;save();renderPeriodCalc();toast(pT('setup_saved'));
+};
+$('#periodPrevPage').onclick=()=>{periodPageIndex=Math.max(0,periodPageIndex-1);renderPeriodPage()};
+$('#periodNextPage').onclick=()=>{periodPageIndex=Math.min(periodPages.length-1,periodPageIndex+1);renderPeriodPage()};
+$('#periodLogDate').onchange=()=>{
+ const d=$('#periodLogDate').value;if(d>localDateISO(new Date())){$('#periodLogDate').value=localDateISO(new Date());toast(pT('date_invalid'));return}
+ const old=data.periodTracker.logs[d];periodDraft={};(old?.items||[]).forEach(k=>periodDraft[k]=true);$('#periodExtraNote').value=old?.note||'';renderPeriodPage();renderPeriodSelected();
+};
+$('#savePeriodLog').onclick=()=>{
+ const date=$('#periodLogDate').value;if(!date||date>localDateISO(new Date())){toast(pT('date_invalid'));return}
+ data.periodTracker.logs[date]={items:Object.keys(periodDraft).filter(k=>periodDraft[k]),note:$('#periodExtraNote').value.trim()};
+ save();renderPeriodHistory();toast(pT('saved'));
+};
+function applyPeriodLanguage(){
+ document.querySelectorAll('[data-p]').forEach(el=>{const key=el.dataset.p;el.textContent=pT(key)});
+ renderPeriodPage();renderPeriodSelected();renderPeriodCalc();renderPeriodHistory();
+}
+const originalApplyLanguage=applyLanguage;
+applyLanguage=function(){originalApplyLanguage();applyPeriodLanguage()};
+const originalShowPage=showPage;
+showPage=function(id){originalShowPage(id);if(id==='period')renderPeriod()};
+
+
+// Progressive Web App offline cache. Requires HTTPS hosting (GitHub Pages is HTTPS).
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+
+</script>
+</body></html>
